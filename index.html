@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NASAA Agent Hub</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#0d0f12; --card:#151920; --line:#262d38; --text:#eef2f7; --muted:#9aa6b8; --accent:#e5a93c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); background:#101318; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:700; letter-spacing:.04em; color:var(--accent); }
+    nav { display:flex; flex-wrap:wrap; gap:6px; }
+    button, input, select, textarea { background:#1b2029; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; }
+    button { cursor:pointer; }
+    button.active { background:var(--accent); color:#111; border-color:var(--accent); font-weight:600; }
+    main { max-width:1280px; margin:0 auto; padding:16px; display:grid; gap:14px; }
+    .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .kpi { font-size:22px; font-weight:700; margin-top:4px; }
+    .muted { color:var(--muted); font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    #map { height:360px; border-radius:10px; border:1px solid var(--line); }
+    .hide { display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">NASAA AGENT HUB</div>
+  <nav id="tabs">
+    <button data-tab="feed" class="active">Зарын урсгал</button>
+    <button data-tab="analytics">Дүүрэг & Газрын зураг</button>
+    <button data-tab="matcher">Дуудлагын шүүлт</button>
+    <button data-tab="sold">Зарагдсан & Жишиг</button>
+    <button data-tab="crm">Агент & Buyer CRM</button>
+    <button data-tab="personal">Календарь & Санхүү</button>
+  </nav>
+  <div class="row" style="margin:0">
+    <input id="sbUrl" placeholder="Supabase URL" style="width:190px" />
+    <input id="sbKey" type="password" placeholder="Anon Key" style="width:160px" />
+    <button id="saveCfg">Холбох</button>
+  </div>
+</header>
+
+<main>
+  <section class="grid">
+    <div class="card"><div class="muted">Нийт зар</div><div class="kpi" id="kTotal">0</div></div>
+    <div class="card"><div class="muted">Идэвхтэй</div><div class="kpi" id="kActive">0</div></div>
+    <div class="card"><div class="muted">Хасагдсан / Хуучирсан</div><div class="kpi" id="kStale">0</div></div>
+    <div class="card"><div class="muted">Цэвэр орлого (₮)</div><div class="kpi" id="kNet">0</div></div>
+  </section>
+
+  <section id="tab-feed" class="card">
+    <div class="row">
+      <input id="qFeed" placeholder="Хайх (гарчиг, дүүрэг, эх сурвалж)..." style="flex:1;min-width:200px" />
+      <select id="fStatus">
+        <option value="">Бүх төлөв</option>
+        <option value="active">Идэвхтэй</option>
+        <option value="stale">Хасагдсан/Хуучирсан</option>
+        <option value="sold">Зарагдсан</option>
+      </select>
+      <button id="refreshAll">Шинэчлэх</button>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Эх сурвалж</th><th>Зар</th><th>Дүүрэг/Хороо</th><th>Үнэ</th><th>Хоног</th><th>Төлөв</th></tr></thead>
+        <tbody id="feedBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-analytics" class="card hide">
+    <div id="map"></div>
+    <div style="margin-top:12px;overflow:auto">
+      <table>
+        <thead><tr><th>Дүүрэг</th><th>Зар</th><th>Дундаж м² үнэ</th></tr></thead>
+        <tbody id="distBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-matcher" class="card hide">
+    <div class="row">
+      <input id="mLoc" placeholder="Байршил / дүүрэг / хороо" />
+      <input id="mMaxPrice" type="number" placeholder="Дээд үнэ (₮)" />
+      <button id="runMatch">Тааруулах</button>
+    </div>
+    <table>
+      <thead><tr><th>Зар</th><th>Байршил</th><th>Үнэ</th><th>Холбоос</th></tr></thead>
+      <tbody id="matchBody"></tbody>
+    </table>
+  </section>
+
+  <section id="tab-sold" class="card hide">
+    <div class="row">
+      <select id="soldListing"></select>
+      <input id="soldPrice" type="number" placeholder="Зарагдсан үнэ (₮)" />
+      <button id="saveSold">Зарагдсанаар бүртгэх</button>
+    </div>
+    <table>
+      <thead><tr><th>Зар</th><th>Анхны үнэ</th><th>Зарагдсан үнэ</th><th>Байршсан хоног</th></tr></thead>
+      <tbody id="soldBody"></tbody>
+    </table>
+  </section>
+
+  <section id="tab-crm" class="card hide">
+    <div class="row">
+      <input id="cAgent" placeholder="Агентын нэр" />
+      <input id="cTitle" placeholder="Buyer листийн нэр / шаардлага" />
+      <input id="cCalls" type="number" value="0" style="width:90px" />
+      <button id="addBuyer">Нэмэх</button>
+    </div>
+    <table>
+      <thead><tr><th>Агент</th><th>Лист</th><th>Дуудлага</th><th>Тэмдэглэл</th><th>+1</th></tr></thead>
+      <tbody id="crmBody"></tbody>
+    </table>
+  </section>
+
+  <section id="tab-personal" class="card hide">
+    <div class="grid">
+      <div class="card">
+        <h3>Орлого / Зарлага</h3>
+        <div class="row">
+          <select id="cfType"><option value="income">Орлого</option><option value="expense">Зарлага</option></select>
+          <input id="cfAmt" type="number" placeholder="Дүн (₮)" />
+          <input id="cfCat" placeholder="Ангилал" />
+          <button id="addCf">Бүртгэх</button>
+        </div>
+        <div id="cfList" class="muted"></div>
+      </div>
+      <div class="card">
+        <h3>Календарь</h3>
+        <div class="row">
+          <input id="evTitle" placeholder="Уулзалт / ажил" />
+          <input id="evStart" type="datetime-local" />
+          <button id="addEv">Нэмэх</button>
+        </div>
+        <div id="evList" class="muted"></div>
+      </div>
+      <div class="card">
+        <h3>Төрсөн огнооны зурхайн карт</h3>
+        <div class="row">
+          <input id="bdDate" type="date" value="2001-09-17" />
+          <input id="bdTime" type="time" value="15:15" />
+          <button id="calcAstro">Харах</button>
+        </div>
+        <div id="astroOut" class="muted"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+let sb = null, listings = [], map = null, layerGroup = null;
+const cfg = JSON.parse(localStorage.getItem('nasaa_cfg') || '{}');
+sbUrl.value = cfg.url || ''; sbKey.value = cfg.key || '';
+
+function initSb() {
+  if (!sbUrl.value || !sbKey.value) return;
+  sb = supabase.createClient(sbUrl.value.trim(), sbKey.value.trim());
+  localStorage.setItem('nasaa_cfg', JSON.stringify({ url: sbUrl.value.trim(), key: sbKey.value.trim() }));
+  loadAll();
+}
+saveCfg.onclick = initSb;
+
+document.querySelectorAll('#tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('main > section[id^="tab-"]').forEach(s => s.classList.add('hide'));
+    document.getElementById('tab-' + btn.dataset.tab).classList.remove('hide');
+    if (btn.dataset.tab === 'analytics' && map) setTimeout(() => map.invalidateSize(), 100);
+  };
+});
+
+function daysOnMarket(row) {
+  const start = new Date(row.first_seen_at || row.created_at || Date.now());
+  const end = row.sold_at ? new Date(row.sold_at) : new Date();
+  return Math.max(0, Math.round((end - start) / 86400000));
+}
+
+async function loadAll() {
+  if (!sb) return;
+  const { data: lData } = await sb.from('listings').select('*').order('last_seen_at', { ascending: false }).limit(500);
+  listings = lData || [];
+  kTotal.textContent = listings.length;
+  kActive.textContent = listings.filter(x => x.status === 'active').length;
+  kStale.textContent = listings.filter(x => x.status === 'stale').length;
+  renderFeed(); renderAnalytics(); renderSoldOptions();
+
+  const { data: bData } = await sb.from('buyer_lists').select('*').order('updated_at', { ascending: false });
+  crmBody.innerHTML = (bData || []).map(r => `<tr><td>${r.agent_name}</td><td>${r.title}</td><td>${r.call_count}</td><td>${r.notes || ''}</td><td><button onclick="incCall('${r.id}',${r.call_count})">+1</button></td></tr>`).join('');
+
+  const { data: cData } = await sb.from('cashflow_entries').select('*').order('entry_date', { ascending: false }).limit(30);
+  const inc = (cData || []).filter(x => x.entry_type === 'income').reduce((a,b) => a + Number(b.amount||0), 0);
+  const exp = (cData || []).filter(x => x.entry_type === 'expense').reduce((a,b) => a + Number(b.amount||0), 0);
+  kNet.textContent = (inc - exp).toLocaleString();
+  cfList.innerHTML = (cData || []).map(x => `<div>${x.entry_date} · ${x.entry_type === 'income' ? '+' : '-'}${Number(x.amount).toLocaleString()}₮ · ${x.category || ''}</div>`).join('');
+
+  const { data: eData } = await sb.from('calendar_events').select('*').order('starts_at', { ascending: true }).limit(20);
+  evList.innerHTML = (eData || []).map(e => `<div>${new Date(e.starts_at).toLocaleString()} — ${e.title}</div>`).join('');
+  calcAstro.click();
+}
+
+function renderFeed() {
+  const q = qFeed.value.toLowerCase();
+  const st = fStatus.value;
+  const rows = listings.filter(r => (!st || r.status === st) && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+  feedBody.innerHTML = rows.slice(0, 150).map(r => `<tr><td>${r.source || ''}</td><td>${(r.title || r.external_id || '').slice(0,80)}</td><td>${r.district || ''} ${r.khoroo || ''}</td><td>${r.price ? Number(r.price).toLocaleString() : '-'}</td><td>${daysOnMarket(r)} хоног</td><td>${r.status || 'active'}</td></tr>`).join('');
+}
+
+function renderAnalytics() {
+  if (!map) {
+    map = L.map('map').setView([47.918, 106.917], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
+    layerGroup = L.layerGroup().addTo(map);
+  }
+  layerGroup.clearLayers();
+  const byDist = {};
+  listings.forEach(r => {
+    if (r.lat && r.lng) L.circleMarker([r.lat, r.lng], { radius: 6 }).bindPopup(`${r.title || r.external_id}`).addTo(layerGroup);
+    const d = r.district || 'Тодорхойгүй';
+    byDist[d] = byDist[d] || { count: 0, sum: 0 };
+    byDist[d].count++;
+    if (r.price_per_m2) byDist[d].sum += Number(r.price_per_m2);
+  });
+  distBody.innerHTML = Object.entries(byDist).map(([d, v]) => `<tr><td>${d}</td><td>${v.count}</td><td>${v.sum ? Math.round(v.sum/v.count).toLocaleString() + '₮' : '-'}</td></tr>`).join('');
+}
+
+function renderSoldOptions() {
+  soldListing.innerHTML = listings.map(r => `<option value="${r.id}">${(r.title || r.external_id).slice(0,50)}</option>`).join('');
+  const soldRows = listings.filter(r => r.sold_price != null);
+  soldBody.innerHTML = soldRows.map(r => `<tr><td>${(r.title || r.external_id).slice(0,50)}</td><td>${Number(r.price||0).toLocaleString()}</td><td>${Number(r.sold_price).toLocaleString()}</td><td>${daysOnMarket(r)}</td></tr>`).join('');
+}
+
+runMatch.onclick = () => {
+  const loc = mLoc.value.toLowerCase();
+  const maxP = Number(mMaxPrice.value || 0);
+  const res = listings.filter(r => (!loc || `${r.district||''} ${r.khoroo||''} ${r.title||''}`.toLowerCase().includes(loc)) && (!maxP || Number(r.price||0) <= maxP));
+  matchBody.innerHTML = res.slice(0,50).map(r => `<tr><td>${(r.title||r.external_id).slice(0,60)}</td><td>${r.district||''} ${r.khoroo||''}</td><td>${Number(r.price||0).toLocaleString()}</td><td><a href="${r.url||'#'}" target="_blank">Нээх</a></td></tr>`).join('');
+};
+
+saveSold.onclick = async () => {
+  if (!sb) return;
+  await sb.from('listings').update({ sold_price: Number(soldPrice.value), sold_at: new Date().toISOString(), status: 'sold' }).eq('id', soldListing.value);
+  loadAll();
+};
+
+addBuyer.onclick = async () => {
+  if (!sb) return;
+  await sb.from('buyer_lists').insert({ agent_name: cAgent.value, title: cTitle.value, call_count: Number(cCalls.value||0) });
+  loadAll();
+};
+window.incCall = async (id, cur) => { await sb.from('buyer_lists').update({ call_count: cur + 1, updated_at: new Date().toISOString() }).eq('id', id); loadAll(); };
+
+addCf.onclick = async () => {
+  if (!sb) return;
+  await sb.from('cashflow_entries').insert({ entry_type: cfType.value, amount: Number(cfAmt.value), category: cfCat.value });
+  loadAll();
+};
+addEv.onclick = async () => {
+  if (!sb) return;
+  await sb.from('calendar_events').insert({ title: evTitle.value, starts_at: new Date(evStart.value).toISOString() });
+  loadAll();
+};
+
+calcAstro.onclick = () => {
+  const [y, m, d] = (bdDate.value || '2001-09-17').split('-').map(Number);
+  const animals = ['Бичин','Тахиа','Нохой','Гахай','Хулгана','Үхэр','Бар','Туулай','Луу','Могой','Морь','Хонь'];
+  const signs = (m===9&&d>=23)||(m===10&&d<=22) ? 'Жинлүүр' : (m===9&&d<=22) ? 'Охин' : 'Өөр орд';
+  astroOut.textContent = `${y}.${m}.${d} (${bdTime.value}) · Жил: ${animals[y%12]} · Орд: ${signs}`;
+};
+
+qFeed.oninput = renderFeed; fStatus.onchange = renderFeed; refreshAll.onclick = loadAll;
+initSb();
+</script>
+</body>
+</html>
