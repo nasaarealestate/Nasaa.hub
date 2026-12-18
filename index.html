@@ -186,8 +186,9 @@ function daysOnMarket(row) {
 
 async function loadAll() {
   if (!sb) return;
-  const { data: lData } = await sb.from('listings').select('*').order('last_seen_at', { ascending: false }).limit(500);
-  listings = lData || [];
+ const { data: lData, error: lErr } = await sb.from('listings').select('*').limit(500);
+if (lErr) { alert('listings error: ' + lErr.message); return; }
+listings = lData || [];
   kTotal.textContent = listings.length;
   kActive.textContent = listings.filter(x => x.status === 'active').length;
   kStale.textContent = listings.filter(x => x.status === 'stale').length;
