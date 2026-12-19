@@ -10,7 +10,7 @@
       --bg-1: #1a1025;
       --bg-2: #2d1b4e;
       --bg-3: #4a2c6d;
-      --card: rgba(34, 20, 56, 0.84);
+      --card: rgba(34, 20, 56, 0.85);
       --border: rgba(245, 200, 76, 0.26);
       --gold: #f5c84c;
       --text: #f7f3ff;
@@ -42,14 +42,14 @@
     }
     .swallow-flock {
       position: absolute; top: 28px; left: 3%; width: 230px; height: 86px;
-      opacity: 0.72; filter: drop-shadow(0 0 10px rgba(245, 200, 76, 0.35));
+      opacity: 0.68; filter: drop-shadow(0 0 10px rgba(245, 200, 76, 0.35));
     }
     @keyframes twinkle {
       0%, 100% { transform: scale(1); opacity: 0.5; }
       50% { transform: scale(1.08); opacity: 0.85; }
     }
 
-    .container { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 18px 16px 32px; }
+    .container { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px 16px 32px; }
 
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -87,9 +87,8 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .grid { display: grid; gap: 16px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -131,6 +130,20 @@
     .badge-sold { background: rgba(245, 200, 76, 0.2); color: var(--gold); }
     .badge-removed { background: rgba(251, 113, 133, 0.18); color: var(--red); }
 
+    /* Calendar */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 0.76rem; color: var(--gold); padding: 4px 0; }
+    .cal-day {
+      min-height: 58px; padding: 6px; border-radius: 12px;
+      background: rgba(18, 10, 28, 0.56); border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer; font-size: 0.82rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,200,76,0.45); }
+    .cal-day.selected { background: rgba(245, 200, 76, 0.2); border-color: var(--gold); }
+    .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); align-self: flex-end; }
+
     .item-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .list-row {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
@@ -158,17 +171,17 @@
     .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .stat-num { font-size: 1.28rem; font-weight: 800; margin-top: 4px; }
     .file-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(245,200,76,0.35); margin-right: 6px; margin-top: 4px; }
-    .ocr-img { max-width: 100%; max-height: 180px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 8px; display: none; }
+    .ocr-img { max-width: 100%; max-height: 170px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 8px; display: none; }
+    .chart-bar-row { margin-bottom: 10px; }
+    .chart-bar-label { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
   <div class="sky-bg">
-    <!-- Алтан гадас од -->
     <svg class="north-star-bg" viewBox="0 0 100 100" fill="none">
       <path d="M50 2 L58 40 L96 50 L58 60 L50 98 L42 60 L4 50 L42 40 Z" fill="#f5c84c"/>
       <circle cx="50" cy="50" r="8" fill="#fff7d6"/>
     </svg>
-    <!-- Уран зурвас хараацай шувууд -->
     <svg class="swallow-flock" viewBox="0 0 280 95" fill="none" stroke="#f5c84c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 52 C42 26, 68 28, 86 48 C104 24, 130 18, 152 38 C130 40, 112 46, 98 58 L122 76 L92 64 L64 78 L82 58 C60 48, 38 48, 18 52 Z" fill="rgba(245,200,76,0.22)"/>
       <path d="M168 30 C184 14, 202 15, 214 28 C226 14, 244 10, 258 24 C244 25, 232 29, 222 37 L238 49 L218 41 L199 50 L211 37 C197 31, 182 30, 168 30 Z" fill="rgba(245,200,76,0.16)"/>
@@ -186,114 +199,110 @@
         </div>
         <div>
           <h1>NASAA Life & Agent Hub</h1>
-          <p>Үүрийн гэгээ · Алтан гадас · Хараацайн амьдралын тэнцвэр</p>
+          <p>Үүрийн гэгээ · Алтан гадас · Хараацайн өөдрөг орон зай</p>
         </div>
       </div>
       <div class="header-date">
         <strong id="todayDate">--</strong>
-        <span>Улаанбаатар · OCR & Локал хадгалалт</span>
+        <span>Улаанбаатар · Локал хадгалалт</span>
       </div>
     </header>
 
     <nav class="tabs" id="mainTabs">
-      <button class="tab-btn active" data-tab="astro">✨ Зурхай & Гэр бүл</button>
-      <button class="tab-btn" data-tab="realestate">🏢 Үл хөдлөх & Зах зээл</button>
+      <button class="tab-btn active" data-tab="calendar">📅 Календарь & Цаг агаар</button>
+      <button class="tab-btn" data-tab="realestate">🏢 Үл хөдлөх & Дуудлага</button>
       <button class="tab-btn" data-tab="cleaning">🧹 Цэвэрлэгээ</button>
-      <button class="tab-btn" data-tab="food">🍲 Хоол & Хөргөгч</button>
+      <button class="tab-btn" data-tab="food">🍲 Хоол (3–4 порц)</button>
       <button class="tab-btn" data-tab="reels">🎬 Reels Хуваарь</button>
-      <button class="tab-btn" data-tab="finance">💳 Санхүү, Зээл & OCR</button>
+      <button class="tab-btn" data-tab="finance">💳 Санхүү & Зээл</button>
+      <button class="tab-btn" data-tab="calc">🧮 Зээлийн тооцоолуур</button>
     </nav>
 
-    <!-- 1. ЗУРХАЙ & ГЭР БҮЛ -->
-    <section id="astro" class="panel active">
-      <div class="grid grid-4" style="margin-bottom:16px;">
-        <div class="card">
-          <h2>Насаа <span class="badge badge-sold">2001-09-17 · 15:15</span></h2>
-          <p id="horo-me" style="line-height:1.52; font-size:0.88rem;"></p>
+    <!-- 1. КАЛЕНДАРЬ & ЦАГ АГААР -->
+    <section id="calendar" class="panel active">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>🌤 Өнөөдрийн цаг агаар (Улаанбаатар)</h2>
+        <div class="form-row" style="align-items:center;">
+          <input id="weatherTemp" placeholder="Хэм (жнь: -18°C)" />
+          <input id="weatherDesc" placeholder="Нөхцөл (жнь: Нартай, салхи бага)" />
+          <button class="btn btn-sm" onclick="saveWeather()">Хадгалах</button>
         </div>
-        <div class="card">
-          <h2>Хүү <span class="badge badge-active">2025-03-30</span></h2>
-          <p id="horo-son" style="line-height:1.52; font-size:0.88rem;"></p>
-        </div>
-        <div class="card">
-          <h2>Нөхөр <span class="badge badge-sold">1999-12-28</span></h2>
-          <p id="horo-husband" style="line-height:1.52; font-size:0.88rem;"></p>
-        </div>
-        <div class="card">
-          <h2>Ээж <span class="badge badge-active">1979-09-05</span></h2>
-          <p id="horo-mom" style="line-height:1.52; font-size:0.88rem;"></p>
-        </div>
+        <div id="weatherDisplay" style="font-size:1.05rem; color:var(--gold); font-weight:700;"></div>
       </div>
 
-      <div class="card">
-        <h2>📝 Гэр бүлийн төлөвлөгөө & Захисан зүйлс</h2>
-        <div class="form-row">
-          <input id="famTaskText" placeholder="Жнь: Хүүгийн витамин авах, ээжийн захисан..." />
-          <select id="famTaskWho">
-            <option value="Насаа">Насаа</option>
-            <option value="Хүү">Хүү</option>
-            <option value="Нөхөр">Нөхөр</option>
-            <option value="Ээж">Ээж</option>
-          </select>
-          <input id="famTaskDate" type="date" />
-          <button class="btn" onclick="addFamilyTask()">+ Нэмэх</button>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="cal-head">
+            <button class="btn btn-sm btn-ghost" onclick="changeMonth(-1)">◀</button>
+            <h2 id="calTitle" style="margin:0;"></h2>
+            <button class="btn btn-sm btn-ghost" onclick="changeMonth(1)">▶</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
         </div>
-        <div class="item-list" id="famTaskList"></div>
+
+        <div class="card">
+          <h2>📝 <span id="selectedDateLabel">--</span> өдрийн тэмдэглэл</h2>
+          <div class="form-row">
+            <input id="calNoteInput" placeholder="Уулзалт, захиас, тэмдэглэл бичих..." />
+            <button class="btn" onclick="addCalNote()">+ Нэмэх</button>
+          </div>
+          <div class="item-list" id="calNoteList"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. ҮЛ ХӨДЛӨХ & ЗАХ ЗЭЭЛ -->
+    <!-- 2. ҮЛ ХӨДЛӨХ & ДУУДЛАГА -->
     <section id="realestate" class="panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>📞 Харилцагчийн дуудлагын хурдан бүртгэл</h2>
+        <div class="form-row">
+          <input id="callDate" type="date" />
+          <input id="callPlace" placeholder="Хаана (дүүрэг/хотхон)" />
+          <input id="callTerms" placeholder="Ямар нөхцөлөөр (үнэ, зээл, бэлэн)" />
+          <input id="callInterest" placeholder="Юу сонирхож байгаа" />
+          <button class="btn" onclick="addCallLog()">+ Бүртгэх</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Хэзээ</th><th>Хаана</th><th>Нөхцөл</th><th>Сонирхол</th><th></th></tr></thead>
+            <tbody id="callTable"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="grid grid-2" style="margin-bottom:16px;">
         <div class="card">
-          <h2>📊 Өнөөдрийн зах зээлийн тэмдэглэл (Гараар шинэчилнэ)</h2>
-          <p class="muted" style="margin-bottom:10px;">Гадны сайтаас автоматаар татахгүй. Зөвхөн таны өнөөдөр харсан/скрипшот хийсэн бодит тоог бүртгэнэ.</p>
+          <h2>📊 Зах зээлийн тэмдэглэл (Гараар оруулна)</h2>
           <div class="form-row">
-            <input id="mkDistrict" placeholder="Дүүрэг / Хотхон (жнь: Баянгол)" />
+            <input id="mkDistrict" placeholder="Дүүрэг / Хотхон" />
             <input id="mkPrice" type="number" step="0.01" placeholder="Медиан 1 м² (сая ₮)" />
-            <input id="mkChange" placeholder="Өөрчлөлт (+0.5%)" />
-          </div>
-          <div class="form-row">
-            <input id="mkNote" placeholder="Эх сурвалж / тэмдэглэл" />
-            <button class="btn" onclick="addMarketEntry()">+ Тэмдэглэл нэмэх</button>
+            <button class="btn btn-sm" onclick="addMarketEntry()">+ Нэмэх</button>
           </div>
           <div class="item-list" id="marketList"></div>
         </div>
 
         <div class="card">
-          <h2>➕ Шинэ жагсаалт (List) + Бичиг баримт, Зураг</h2>
+          <h2>➕ Шинэ жагсаалт (List) + Зураг/Баримт</h2>
           <div class="form-row">
             <select id="propSide">
               <option value="mine">Миний өөрийн list</option>
               <option value="buyer">Өөр агентын (Buyer тал)</option>
             </select>
-            <input id="propDistrict" placeholder="Дүүрэг (жнь: Хан-Уул)" />
+            <input id="propDistrict" placeholder="Дүүрэг" />
           </div>
           <div class="form-row">
             <input id="propTitle" placeholder="Хотхон / Байршил" />
             <input id="propPrice" type="number" placeholder="Үнэ (сая ₮)" />
           </div>
           <div class="form-row">
-            <input id="propArea" type="number" placeholder="Талбай (м²)" />
-            <input id="propAgent" placeholder="Агент / утас" />
-          </div>
-          <div class="form-row">
             <input id="propDoneWork" placeholder="Хийгдсэн ажил" />
             <input id="propTodoWork" placeholder="Хийх ажил" />
           </div>
           <label class="dropzone" for="propFiles">
-            <input type="file" id="propFiles" multiple accept="image/*,.pdf,.doc,.docx" onchange="previewPropFiles(event)" />
-            📎 <strong>Зураг & бичиг баримт хавсаргах</strong>
-            <div class="muted" id="propFilesLabel">Файл сонгоогүй байна</div>
+            <input type="file" id="propFiles" multiple accept="image/*,.pdf" onchange="previewPropFiles(event)" />
+            📎 <strong id="propFilesLabel">Зураг & бичиг баримт хавсаргах</strong>
           </label>
-          <div class="form-row">
-            <select id="propStatus">
-              <option value="Идэвхтэй">Идэвхтэй</option>
-              <option value="Зарагдсан">Зарагдсан</option>
-              <option value="Хасагдсан">Хасагдсан</option>
-            </select>
-            <button class="btn" onclick="addListing()">List хадгалах</button>
-          </div>
+          <button class="btn" onclick="addListing()">List хадгалах</button>
         </div>
       </div>
 
@@ -304,11 +313,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Хотхон / Дүүрэг</th><th>Талбай / Үнэ</th><th>Хийгдсэн & Хийх ажил</th><th>Зураг / Баримт</th><th>Төлөв</th><th></th>
-              </tr>
-            </thead>
+            <thead><tr><th>Хотхон</th><th>Үнэ</th><th>Хийгдсэн / Хийх</th><th>Файл</th><th></th></tr></thead>
             <tbody id="listingTable"></tbody>
           </table>
         </div>
@@ -328,156 +333,173 @@
         <div class="muted" id="cleanProgressText">Биелэлт: 0%</div>
         <div class="progress-wrap"><div class="progress-bar" id="cleanProgressBar" style="width:0%"></div></div>
         <div class="form-row">
-          <input id="cleanInput" placeholder="Шинэ цэвэрлэгээний ажил нэмэх..." />
+          <input id="cleanInput" placeholder="Шинэ цэвэрлэгээний ажил..." />
           <button class="btn" onclick="addCleaning()">+ Нэмэх</button>
         </div>
         <div class="item-list" id="cleanList"></div>
       </div>
     </section>
 
-    <!-- 4. ХООЛ & ХӨРГӨГЧ -->
+    <!-- 4. ХООЛ (3-4 ПОРЦ) -->
     <section id="food" class="panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>🧊 Хөргөгчинд байгаа зүйлсээс хоол санал болгох</h2>
+        <h2>🧊 Хөргөгчинд байгаа орц → 3–4 хүний порц</h2>
         <div class="form-row">
-          <input id="fridgeInput" placeholder="Орцуудаа таслалаар бичээрэй (жнь: тахиа, төмс, байцаа, өндөг)" />
-          <button class="btn" onclick="suggestMeals()">Юу хийх вэ?</button>
+          <input id="fridgeInput" placeholder="Орцууд (жнь: тахиа, төмс, лууван, байцаа, өндөг)" />
+          <button class="btn" onclick="suggestMeals34()">3–4 порц гаргах</button>
         </div>
         <div id="fridgeResult" class="item-list"></div>
       </div>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <h2>🍲 7 хоногийн боломжийн төсөвтэй хоолны цэс</h2>
-          <div class="item-list" id="mealList"></div>
+      <div class="card">
+        <h2>🛒 Дэлгүүрийн checklist</h2>
+        <div class="form-row">
+          <input id="shopItem" placeholder="Авах зүйл..." />
+          <button class="btn" onclick="addShopItem()">+ Нэмэх</button>
         </div>
-        <div class="card">
-          <h2>🛒 Дэлгүүрийн checklist</h2>
-          <div class="form-row">
-            <input id="shopItem" placeholder="Авах зүйл..." />
-            <select id="shopCat">
-              <option>Мах / Өндөг</option>
-              <option>Ногоо / Жимс</option>
-              <option>Сүү / Цагаан идээ</option>
-              <option>Хуурай хүнс / Ахуй</option>
-            </select>
-            <button class="btn" onclick="addShopItem()">+ Нэмэх</button>
-          </div>
-          <div class="item-list" id="shopList"></div>
-        </div>
+        <div class="item-list" id="shopList"></div>
       </div>
     </section>
 
     <!-- 5. REELS ХУВААРЬ -->
     <section id="reels" class="panel">
       <div class="card">
-        <h2>🎬 7 хоногийн Reels төлөвлөгөө (Монгол хүний рефлекс дээр суурилсан)</h2>
+        <h2>🎬 7 хоногийн Reels төлөвлөгөө (Монгол рефлекс)</h2>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>Өдөр / Цаг</th><th>Сэдэв</th><th>Хэрхэн хийх (Рефлекс & Hook)</th><th>Хийсэн</th></tr>
-            </thead>
+            <thead><tr><th>Өдөр / Цаг</th><th>Рефлекс</th><th>Яаж хийх</th><th>Хийсэн</th></tr></thead>
             <tbody id="reelsScheduleTable"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 6. САНХҮҮ, ЗЭЭЛ & OCR -->
+    <!-- 6. САНХҮҮ & ЗЭЭЛ (ТУСДАА) -->
     <section id="finance" class="panel">
-      <div class="grid grid-3" style="margin-bottom:16px;">
-        <div class="card"><div class="muted">Нийт орлого</div><div class="stat-num" id="finIncome" style="color:var(--green);">0 ₮</div></div>
-        <div class="card"><div class="muted">Нийт зарлага & Төлбөр</div><div class="stat-num" id="finExpense" style="color:var(--red);">0 ₮</div></div>
-        <div class="card"><div class="muted">Зээл төлөлт</div><div class="stat-num" id="finLoan" style="color:var(--gold);">0 ₮</div></div>
-      </div>
-
       <div class="grid grid-2" style="margin-bottom:16px;">
         <div class="card">
-          <h2>🛒 Сарын заавал авах зүйлс</h2>
-          <div class="form-row">
-            <input id="mustBuyText" placeholder="Жнь: Сүү, ахуйн бодис..." />
-            <input id="mustBuyCost" type="number" placeholder="Төсөв (₮)" />
-            <button class="btn btn-sm" onclick="addMustBuy()">+ Нэмэх</button>
-          </div>
-          <div class="item-list" id="mustBuyList"></div>
+          <h2>📉 Зардлын бүтэц (График)</h2>
+          <div id="expenseChart"></div>
         </div>
 
         <div class="card">
-          <h2>📸 Screenshot OCR уншуулах & Төлбөр/Зээл бүртгэх</h2>
+          <h2>📸 Баримтын зураг → Мөр бүрээр (юу, хэдэн ₮)</h2>
           <label class="dropzone" for="receiptFile">
             <input type="file" id="receiptFile" accept="image/*" onchange="runReceiptOCR(event)" />
-            <strong>Баримт эсвэл гүйлгээний зураг сонгох</strong>
-            <div class="muted" id="ocrStatus">Tesseract OCR зураг доторх тоо, текстийг уншина</div>
+            <strong id="ocrStatus">Баримтын зураг оруулах</strong>
           </label>
-          <img id="ocrImgPreview" class="ocr-img" alt="Receipt preview" />
-          <textarea id="receiptText" rows="3" placeholder="OCR-ийн уншсан текст эсвэл SMS гүйлгээ энд гарч ирнэ..."></textarea>
-          <button class="btn btn-ghost" style="margin-top:8px; margin-bottom:14px;" onclick="parseAndAddText()">⚡ Текстээс ялгаж бүртгэх</button>
+          <img id="ocrImgPreview" class="ocr-img" alt="Receipt" />
+          <textarea id="receiptText" rows="3" placeholder="OCR-ийн текст эсвэл баримтын мөрүүд..."></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn btn-sm btn-ghost" onclick="extractReceiptLines()">Мөрүүдийг задлах</button>
+            <button class="btn btn-sm" onclick="addParsedRowManual()">+ Гар мөр нэмэх</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead><tr><th>Бараа / Нэр</th><th>Дүн (₮)</th><th>Ангилал</th><th></th></tr></thead>
+              <tbody id="parsedLinesTable"></tbody>
+            </table>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="commitParsedLines()">Бүгдийг санхүүд бүртгэх</button>
+        </div>
+      </div>
 
-          <div class="form-row">
-            <select id="finType">
-              <option value="expense">Зарлага / Төлбөр төлөлт</option>
-              <option value="loan">Зээл төлөлт</option>
-              <option value="income">Орлого</option>
-            </select>
-            <input id="finAmount" type="number" placeholder="Дүн (₮)" />
-          </div>
-          <div class="form-row">
-            <input id="finTitle" placeholder="Тайлбар..." />
-            <input id="finDate" type="date" />
-          </div>
-          <button class="btn" onclick="addFinanceManual()">Бүртгэх</button>
+      <div class="card" style="margin-bottom:16px;">
+        <h2>🏦 Зээлийн хэсэг (Тусдаа бүртгэл & Эрэмбэлэлт)</h2>
+        <div class="form-row">
+          <input id="loanBank" placeholder="Банк / Апп (жнь: Хаан, Голомт, Storepay)" />
+          <input id="loanAmount" type="number" placeholder="Үлдэгдэл зээл (₮)" />
+          <input id="loanDate" type="date" />
+          <button class="btn" onclick="addLoan()">+ Зээл нэмэх</button>
+        </div>
+        <div class="subtabs">
+          <button class="tab-btn active" id="sortDesc" onclick="setLoanSort('desc')">Их → Бага</button>
+          <button class="tab-btn" id="sortAsc" onclick="setLoanSort('asc')">Бага → Их</button>
+          <button class="tab-btn" id="sortDate" onclick="setLoanSort('date')">Огноогоор</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Банк / Апп</th><th>Үлдэгдэл</th><th>Огноо</th><th></th></tr></thead>
+            <tbody id="loanTable"></tbody>
+          </table>
         </div>
       </div>
 
       <div class="card">
-        <h2>📑 Гүйлгээ, Төлбөр & Зээлийн түүх</h2>
+        <h2>📑 Орлого / Зарлагын түүх</h2>
+        <div class="form-row">
+          <select id="finType"><option value="expense">Зарлага</option><option value="income">Орлого</option></select>
+          <input id="finCat" placeholder="Ангилал (Хүнс, Төлбөр, Ажил...)" />
+          <input id="finTitle" placeholder="Тайлбар" />
+          <input id="finAmount" type="number" placeholder="Дүн (₮)" />
+          <button class="btn" onclick="addFinanceManual()">+ Нэмэх</button>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>Огноо</th><th>Төрөл</th><th>Тайлбар</th><th>Дүн</th><th></th></tr>
-            </thead>
+            <thead><tr><th>Огноо</th><th>Төрөл</th><th>Ангилал</th><th>Тайлбар</th><th>Дүн</th><th></th></tr></thead>
             <tbody id="financeTable"></tbody>
           </table>
         </div>
       </div>
     </section>
+
+    <!-- 7. ЗЭЭЛИЙН ТООЦООЛУУР -->
+    <section id="calc" class="panel">
+      <div class="card">
+        <h2>🧮 Орон сууцны энгийн зээлийн тооцоолуур</h2>
+        <p class="muted" style="margin-bottom:12px;">Банкны нэрээр жишиг хүү сонгох эсвэл өөрийн хүүгээ гараар оруулж бодно.</p>
+        <div class="form-row">
+          <select id="bankPreset" onchange="applyBankPreset()">
+            <option value="custom">Өөрөө хүү оруулах</option>
+            <option value="14.4">Хаан банк (жишиг 14.4%)</option>
+            <option value="14.8">Голомт банк (жишиг 14.8%)</option>
+            <option value="15.0">ТДБ (жишиг 15.0%)</option>
+            <option value="14.6">Төрийн банк (жишиг 14.6%)</option>
+          </select>
+          <input id="calcPrice" type="number" value="300000000" placeholder="Байрны үнэ (₮)" />
+          <input id="calcDownPct" type="number" value="30" placeholder="Урьдчилгаа (%)" />
+          <input id="calcYears" type="number" value="20" placeholder="Хугацаа (жил)" />
+          <input id="calcRate" type="number" step="0.1" value="14.4" placeholder="Жилийн хүү (%)" />
+          <button class="btn" onclick="calcMortgage()">Тооцоолох</button>
+        </div>
+        <div class="grid grid-3" id="calcResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const STORE_KEY = "nasaa_life_hub_v4";
+    const STORE_KEY = "nasaa_life_hub_v5";
     const todayStr = new Date().toISOString().slice(0, 10);
 
     const defaultData = {
-      familyTasks: [
-        { id: 1, text: "Хүүгийн өвлийн дулаан оймс, витамин шалгах", who: "Хүү", date: todayStr, done: false },
-        { id: 2, text: "Ээжийн захисан зүйлсийг тодруулах", who: "Ээж", date: todayStr, done: false }
-      ],
+      weather: { temp: "-18°C", desc: "Нартай, тогтуун" },
+      calNotes: { [todayStr]: ["Үзүүлэх байрны гэрчилгээ шалгах"] },
+      calls: [{ id: 1, date: todayStr, place: "Баянгол", terms: "Ипотекийн зээл", interest: "2 өрөө 55-65м²" }],
       marketNotes: [],
-      listings: [
-        { id: 1, side: "mine", title: "King Tower 3 өрөө", district: "Хан-Уул", area: 92, price: 460, agent: "Насаа", doneWork: "Зураг авсан", todoWork: "Гэрчилгээ шалгах", files: [], status: "Идэвхтэй" }
+      listings: [{ id: 1, side: "mine", title: "King Tower 3 өрөө", district: "Хан-Уул", price: 460, doneWork: "Зураг авсан", todoWork: "Үзүүлэх", files: [] }],
+      cleaning: { daily: [{ id: 1, text: "Гал тогоо арчих", done: false }], weekly: [{ id: 2, text: "Угаалгын өрөө", done: false }], monthly: [{ id: 3, text: "Хөшиг, хивс", done: false }], yearly: [{ id: 4, text: "Цонх угаах", done: false }] },
+      shop: [{ id: 1, text: "Үхрийн мах (800г)", done: false }],
+      reelsDone: [false,false,false,false,false,false,false],
+      loans: [
+        { id: 1, bank: "Хаан банк", amount: 18500000, date: "2026-12-25" },
+        { id: 2, bank: "Storepay", amount: 1200000, date: "2026-12-20" }
       ],
-      cleaning: {
-        daily: [{ id: 1, text: "Гал тогооны ширээ, плитка арчих", done: false }, { id: 2, text: "Хүүгийн тоглоом хурааж, шал шүүрдэх", done: false }],
-        weekly: [{ id: 3, text: "Угаалгын өрөө цэвэрлэх", done: false }],
-        monthly: [{ id: 4, text: "Хөшиг, хивс тоос соруулах", done: false }],
-        yearly: [{ id: 5, text: "Цонхны шил, жааз гүн цэвэрлэх", done: false }]
-      },
-      shop: [{ id: 1, text: "Үхрийн мах (1 кг)", cat: "Мах / Өндөг", done: false }, { id: 2, text: "Төмс, лууван, сонгино", cat: "Ногоо / Жимс", done: false }],
-      mustBuy: [{ id: 1, text: "Сүү, тараг, аарцны нөөц", cost: 90000, done: false }, { id: 2, text: "Ахуйн цэвэрлэгээний бодис", cost: 65000, done: false }],
-      finance: [{ id: 1, type: "expense", title: "СӨХ & цахилгаан", amount: 85000, date: todayStr }, { id: 2, type: "loan", title: "Зээлийн сарын төлөлт", amount: 350000, date: todayStr }],
-      reelsDone: [false, false, false, false, false, false, false]
+      finance: [
+        { id: 1, type: "expense", cat: "Хүнс", title: "Мах, ногоо", amount: 145000, date: todayStr },
+        { id: 2, type: "expense", cat: "Төлбөр", title: "СӨХ", amount: 85000, date: todayStr }
+      ]
     };
 
     let state = JSON.parse(localStorage.getItem(STORE_KEY)) || defaultData;
-    let currentListTab = "mine";
-    let currentCleanFreq = "daily";
-    let selectedPropFiles = [];
+    let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDay = todayStr;
+    let currentListTab = "mine", currentCleanFreq = "daily", loanSort = "desc";
+    let selectedPropFiles = [], parsedLines = [];
 
     function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function fmt(n) { return Number(n || 0).toLocaleString("mn-MN") + " ₮"; }
 
     document.getElementById("todayDate").textContent = new Date().toLocaleDateString("mn-MN", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
-    document.getElementById("famTaskDate").value = todayStr;
-    document.getElementById("finDate").value = todayStr;
+    document.getElementById("callDate").value = todayStr;
+    document.getElementById("loanDate").value = todayStr;
 
     document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -488,207 +510,256 @@
       });
     });
 
-    function seedScore(str) { return (str + todayStr).split("").reduce((a, c) => a + c.charCodeAt(0), 0); }
-    function renderHoroscope() {
-      const me = ["Шийдвэр гаргах, гэрээ хэлэлцээр эхлүүлэхэд Алтан гадасны энерги өндөр байна.", "Дотоод мэдрэмж хүчтэй өдөр. Гол 1–2 ажлаа дуусгахад сэтгэл хангалуун байна."];
-      const son = ["Энерги өндөр, сониуч өдөр. Богино алхалт, өнгөлөг тоглоом сайн тохирно.", "Унтлага болон хоолны цагаа тогтмол баривал амар тайван өдөр болно."];
-      const hus = ["Хамтын ажиллагаа, бүтээлч ажилд ээлтэй. Гэр бүлдээ чанартай цаг гаргаарай.", "Төлөвлөлт, техник болон зураг/бичлэгийн ажилд таатай өдөр."];
-      const mom = ["Эрүүл мэнд, амралтаа анхаарч, халуун цай/шөлтэй тайван өнгөрүүлбэл сайн.", "Гэр бүлтэйгээ халуун дулаан яриа өрнүүлэхэд өлзийтэй өдөр."];
-      document.getElementById("horo-me").textContent = me[seedScore("2001-09-17-1515") % me.length];
-      document.getElementById("horo-son").textContent = son[seedScore("2025-03-30") % son.length];
-      document.getElementById("horo-husband").textContent = hus[seedScore("1999-12-28") % hus.length];
-      document.getElementById("horo-mom").textContent = mom[seedScore("1979-09-05") % mom.length];
+    // Weather
+    function renderWeather() {
+      document.getElementById("weatherTemp").value = state.weather.temp || "";
+      document.getElementById("weatherDesc").value = state.weather.desc || "";
+      document.getElementById("weatherDisplay").textContent = `${state.weather.temp || ""} · ${state.weather.desc || ""}`;
+    }
+    function saveWeather() {
+      state.weather = { temp: document.getElementById("weatherTemp").value.trim(), desc: document.getElementById("weatherDesc").value.trim() };
+      save(); renderWeather();
     }
 
-    function renderFamilyTasks() {
-      document.getElementById("famTaskList").innerHTML = state.familyTasks.map(t => `
-        <div class="list-row ${t.done ? "done" : ""}">
-          <label class="check-wrap"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleFamTask(${t.id})" /><div><div>${t.text}</div><div class="muted">${t.who} · ${t.date || ""}</div></div></label>
-          <button class="btn btn-sm btn-danger" onclick="delFamTask(${t.id})">Устгах</button>
-        </div>
-      `).join("");
-    }
-    function addFamilyTask() {
-      const text = document.getElementById("famTaskText").value.trim();
-      if (!text) return;
-      state.familyTasks.unshift({ id: Date.now(), text, who: document.getElementById("famTaskWho").value, date: document.getElementById("famTaskDate").value, done: false });
-      document.getElementById("famTaskText").value = "";
-      save(); renderFamilyTasks();
-    }
-    function toggleFamTask(id) { const t = state.familyTasks.find(x => x.id === id); if (t) t.done = !t.done; save(); renderFamilyTasks(); }
-    function delFamTask(id) { state.familyTasks = state.familyTasks.filter(x => x.id !== id); save(); renderFamilyTasks(); }
-
-    function renderMarket() {
-      const box = document.getElementById("marketList");
-      if (!state.marketNotes.length) {
-        box.innerHTML = `<div class="muted">Одоогоор тэмдэглэл оруулаагүй байна. Өнөөдрийн бодит тоогоо нэмээрэй.</div>`;
-        return;
+    // Calendar
+    function changeMonth(d) { calMonth += d; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); }
+    function renderCalendar() {
+      const first = new Date(calYear, calMonth, 1);
+      const last = new Date(calYear, calMonth + 1, 0);
+      const startDow = (first.getDay() + 6) % 7;
+      document.getElementById("calTitle").textContent = `${calYear} оны ${calMonth + 1}-р сар`;
+      const dows = ["Да","Мя","Лх","Пү","Ба","Бя","Ня"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < startDow; i++) html += `<div class="cal-day empty"></div>`;
+      for (let day = 1; day <= last.getDate(); day++) {
+        const ds = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const hasNote = (state.calNotes[ds] || []).length > 0;
+        html += `<div class="cal-day ${ds===todayStr?"today":""} ${ds===selectedDay?"selected":""}" onclick="selectDay('${ds}')"><span>${day}</span>${hasNote?'<span class="cal-dot"></span>':""}</div>`;
       }
-      box.innerHTML = state.marketNotes.map(m => `
-        <div class="list-row">
-          <div><strong>${m.district}</strong> · <span style="color:var(--gold); font-weight:700;">${m.price} сая ₮/м²</span> ${m.change ? `<span class="badge badge-sold">${m.change}</span>` : ""}<div class="muted">${m.note || ""} · ${m.date}</div></div>
-          <button class="btn btn-sm btn-danger" onclick="delMarketNote(${m.id})">✕</button>
-        </div>
-      `).join("");
+      document.getElementById("calGrid").innerHTML = html;
+      renderCalNotes();
+    }
+    function selectDay(ds) { selectedDay = ds; renderCalendar(); }
+    function renderCalNotes() {
+      document.getElementById("selectedDateLabel").textContent = selectedDay;
+      const notes = state.calNotes[selectedDay] || [];
+      document.getElementById("calNoteList").innerHTML = notes.length ? notes.map((n,i) => `<div class="list-row"><span>${n}</span><button class="btn btn-sm btn-danger" onclick="delCalNote(${i})">✕</button></div>`).join("") : `<div class="muted">Энэ өдөр тэмдэглэл алга.</div>`;
+    }
+    function addCalNote() {
+      const v = document.getElementById("calNoteInput").value.trim();
+      if (!v) return;
+      state.calNotes[selectedDay] = state.calNotes[selectedDay] || [];
+      state.calNotes[selectedDay].push(v);
+      document.getElementById("calNoteInput").value = "";
+      save(); renderCalendar();
+    }
+    function delCalNote(i) { state.calNotes[selectedDay].splice(i,1); save(); renderCalendar(); }
+
+    // Calls
+    function renderCalls() {
+      document.getElementById("callTable").innerHTML = state.calls.map(c => `<tr><td>${c.date}</td><td>${c.place}</td><td>${c.terms}</td><td>${c.interest}</td><td><button class="btn btn-sm btn-danger" onclick="delCall(${c.id})">✕</button></td></tr>`).join("");
+    }
+    function addCallLog() {
+      const place = document.getElementById("callPlace").value.trim();
+      const interest = document.getElementById("callInterest").value.trim();
+      if (!place && !interest) return;
+      state.calls.unshift({ id: Date.now(), date: document.getElementById("callDate").value || todayStr, place, terms: document.getElementById("callTerms").value.trim(), interest });
+      ["callPlace","callTerms","callInterest"].forEach(id => document.getElementById(id).value = "");
+      save(); renderCalls();
+    }
+    function delCall(id) { state.calls = state.calls.filter(c => c.id !== id); save(); renderCalls(); }
+
+    // Market & Listings
+    function renderMarket() {
+      document.getElementById("marketList").innerHTML = state.marketNotes.length ? state.marketNotes.map(m => `<div class="list-row"><div><strong>${m.district}</strong> · <span style="color:var(--gold);">${m.price} сая ₮/м²</span></div><button class="btn btn-sm btn-danger" onclick="delMarket(${m.id})">✕</button></div>`).join("") : `<div class="muted">Тэмдэглэл хоосон.</div>`;
     }
     function addMarketEntry() {
-      const district = document.getElementById("mkDistrict").value.trim();
-      const price = document.getElementById("mkPrice").value.trim();
-      if (!district || !price) return;
-      state.marketNotes.unshift({ id: Date.now(), district, price, change: document.getElementById("mkChange").value.trim(), note: document.getElementById("mkNote").value.trim(), date: todayStr });
-      ["mkDistrict","mkPrice","mkChange","mkNote"].forEach(id => document.getElementById(id).value = "");
+      const d = document.getElementById("mkDistrict").value.trim(), p = document.getElementById("mkPrice").value.trim();
+      if (!d || !p) return;
+      state.marketNotes.unshift({ id: Date.now(), district: d, price: p });
+      document.getElementById("mkDistrict").value = ""; document.getElementById("mkPrice").value = "";
       save(); renderMarket();
     }
-    function delMarketNote(id) { state.marketNotes = state.marketNotes.filter(m => m.id !== id); save(); renderMarket(); }
+    function delMarket(id) { state.marketNotes = state.marketNotes.filter(m => m.id !== id); save(); renderMarket(); }
 
     function previewPropFiles(e) {
       const files = Array.from(e.target.files || []);
       selectedPropFiles = [];
-      document.getElementById("propFilesLabel").textContent = files.length ? files.map(f => f.name).join(", ") : "Файл сонгоогүй байна";
+      document.getElementById("propFilesLabel").textContent = files.length ? files.map(f=>f.name).join(", ") : "Зураг & бичиг баримт хавсаргах";
       files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => selectedPropFiles.push({ name: file.name, isImg: file.type.startsWith("image/"), url: file.type.startsWith("image/") ? reader.result : "" });
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = () => selectedPropFiles.push({ name: file.name, isImg: file.type.startsWith("image/"), url: file.type.startsWith("image/") ? r.result : "" });
+        r.readAsDataURL(file);
       });
     }
-    function switchListTab(side) {
-      currentListTab = side;
-      document.getElementById("subMine").classList.toggle("active", side === "mine");
-      document.getElementById("subBuyer").classList.toggle("active", side === "buyer");
-      renderListings();
-    }
+    function switchListTab(s) { currentListTab = s; document.getElementById("subMine").classList.toggle("active", s==="mine"); document.getElementById("subBuyer").classList.toggle("active", s==="buyer"); renderListings(); }
     function renderListings() {
       const rows = state.listings.filter(l => l.side === currentListTab);
-      document.getElementById("listingTable").innerHTML = rows.length ? rows.map(l => {
-        const cls = l.status === "Идэвхтэй" ? "badge-active" : l.status === "Зарагдсан" ? "badge-sold" : "badge-removed";
-        const filesHtml = (l.files && l.files.length) ? l.files.map(f => f.isImg ? `<img class="file-thumb" src="${f.url}" title="${f.name}" />` : `<div class="muted">📎 ${f.name}</div>`).join("") : `<span class="muted">-</span>`;
-        return `<tr><td><strong>${l.title}</strong><div class="muted">${l.district} · ${l.agent || ""}</div></td><td>${l.area} м²<div style="color:var(--gold); font-weight:700;">${l.price} сая ₮</div></td><td><div>✅ ${l.doneWork || "-"}</div><div class="muted">⏳ ${l.todoWork || "-"}</div></td><td>${filesHtml}</td><td><span class="badge ${cls}">${l.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="delListing(${l.id})">✕</button></td></tr>`;
-      }).join("") : `<tr><td colspan="6" class="muted">Жагсаалт хоосон байна.</td></tr>`;
+      document.getElementById("listingTable").innerHTML = rows.map(l => {
+        const fHtml = (l.files||[]).map(f => f.isImg ? `<img class="file-thumb" src="${f.url}"/>` : `<div class="muted">📎 ${f.name}</div>`).join("");
+        return `<tr><td><strong>${l.title}</strong><div class="muted">${l.district}</div></td><td style="color:var(--gold);">${l.price} сая ₮</td><td><div>✅ ${l.doneWork||"-"}</div><div class="muted">⏳ ${l.todoWork||"-"}</div></td><td>${fHtml||"-"}</td><td><button class="btn btn-sm btn-danger" onclick="delListing(${l.id})">✕</button></td></tr>`;
+      }).join("");
     }
     function addListing() {
-      const title = document.getElementById("propTitle").value.trim();
-      if (!title) return;
-      state.listings.unshift({ id: Date.now(), side: document.getElementById("propSide").value, district: document.getElementById("propDistrict").value.trim(), title, price: Number(document.getElementById("propPrice").value) || 0, area: Number(document.getElementById("propArea").value) || 0, agent: document.getElementById("propAgent").value.trim(), doneWork: document.getElementById("propDoneWork").value.trim(), todoWork: document.getElementById("propTodoWork").value.trim(), files: [...selectedPropFiles], status: document.getElementById("propStatus").value });
-      ["propTitle","propPrice","propArea","propAgent","propDoneWork","propTodoWork"].forEach(id => document.getElementById(id).value = "");
-      selectedPropFiles = [];
-      document.getElementById("propFilesLabel").textContent = "Файл сонгоогүй байна";
+      const title = document.getElementById("propTitle").value.trim(); if (!title) return;
+      state.listings.unshift({ id: Date.now(), side: document.getElementById("propSide").value, district: document.getElementById("propDistrict").value.trim(), title, price: Number(document.getElementById("propPrice").value)||0, doneWork: document.getElementById("propDoneWork").value.trim(), todoWork: document.getElementById("propTodoWork").value.trim(), files: [...selectedPropFiles] });
+      ["propTitle","propPrice","propDistrict","propDoneWork","propTodoWork"].forEach(id => document.getElementById(id).value = "");
+      selectedPropFiles = []; document.getElementById("propFilesLabel").textContent = "Зураг & бичиг баримт хавсаргах";
       save(); renderListings();
     }
     function delListing(id) { state.listings = state.listings.filter(l => l.id !== id); save(); renderListings(); }
 
-    document.querySelectorAll("#cleanTabs .tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#cleanTabs .tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCleanFreq = btn.dataset.freq;
-        renderCleaning();
-      });
-    });
+    // Cleaning
+    document.querySelectorAll("#cleanTabs .tab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#cleanTabs .tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+      currentCleanFreq = b.dataset.freq; renderCleaning();
+    }));
     function renderCleaning() {
-      const arr = state.cleaning[currentCleanFreq];
-      const done = arr.filter(x => x.done).length;
-      const pct = arr.length ? Math.round((done / arr.length) * 100) : 0;
-      document.getElementById("cleanProgressText").textContent = `Биелэлт: ${pct}% (${done}/${arr.length})`;
+      const arr = state.cleaning[currentCleanFreq] || [];
+      const done = arr.filter(x=>x.done).length, pct = arr.length ? Math.round(done/arr.length*100) : 0;
+      document.getElementById("cleanProgressText").textContent = `Биелэлт: ${pct}%`;
       document.getElementById("cleanProgressBar").style.width = pct + "%";
-      document.getElementById("cleanList").innerHTML = arr.map(c => `<div class="list-row ${c.done ? "done" : ""}"><label class="check-wrap"><input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleClean(${c.id})" /><span>${c.text}</span></label><button class="btn btn-sm btn-danger" onclick="delClean(${c.id})">✕</button></div>`).join("");
+      document.getElementById("cleanList").innerHTML = arr.map(c => `<div class="list-row ${c.done?"done":""}"><label class="check-wrap"><input type="checkbox" ${c.done?"checked":""} onchange="toggleClean(${c.id})"/><span>${c.text}</span></label><button class="btn btn-sm btn-danger" onclick="delClean(${c.id})">✕</button></div>`).join("");
     }
-    function addCleaning() { const text = document.getElementById("cleanInput").value.trim(); if (!text) return; state.cleaning[currentCleanFreq].push({ id: Date.now(), text, done: false }); document.getElementById("cleanInput").value = ""; save(); renderCleaning(); }
-    function toggleClean(id) { const item = state.cleaning[currentCleanFreq].find(x => x.id === id); if (item) item.done = !item.done; save(); renderCleaning(); }
-    function delClean(id) { state.cleaning[currentCleanFreq] = state.cleaning[currentCleanFreq].filter(x => x.id !== id); save(); renderCleaning(); }
+    function addCleaning() { const v = document.getElementById("cleanInput").value.trim(); if (!v) return; state.cleaning[currentCleanFreq].push({ id: Date.now(), text: v, done: false }); document.getElementById("cleanInput").value=""; save(); renderCleaning(); }
+    function toggleClean(id) { const x = state.cleaning[currentCleanFreq].find(i=>i.id===id); if(x) x.done=!x.done; save(); renderCleaning(); }
+    function delClean(id) { state.cleaning[currentCleanFreq] = state.cleaning[currentCleanFreq].filter(i=>i.id!==id); save(); renderCleaning(); }
 
-    const recipeDB = [
-      { name: "Тахианы гуя + төмс, луувангийн жигнэмэг", keys: ["тахиа", "төмс", "лууван"] },
-      { name: "Үхрийн махтай гурилтай / ногоотой шөл", keys: ["үхэр", "мах", "төмс", "лууван", "сонгино"] },
-      { name: "Байцааны хуурга эсвэл салат + агшаасан будаа", keys: ["байцаа", "будаа", "өндөг"] },
-      { name: "Өндөгтэй ногооны хуурга", keys: ["өндөг", "сонгино", "чинжүү", "мөөг"] },
-      { name: "Цуйван (ногоо ихтэй, тос багатай)", keys: ["мах", "гурил", "байцаа", "лууван", "төмс"] }
+    // Food 3-4 servings
+    const meals34 = [
+      { name: "Үхрийн мах, төмс, луувантай шөл (3–4 порц)", keys: ["мах","үхэр","төмс","лууван"], portion: "Мах 700г, төмс 5–6ш, лууван 2ш, ус 2.5л" },
+      { name: "Тахианы гуяны шарсан/жигнэсэн мах (3–4 порц)", keys: ["тахиа","төмс","байцаа"], portion: "Тахианы гуя 4–6ш, төмс 4ш, байцаа 1/3" },
+      { name: "Өндөг, ногоотой хурдан хуурга (3–4 порц)", keys: ["өндөг","сонгино","будаа","байцаа"], portion: "Өндөг 5–6ш, будаа 2 аяга (агшаасан)" }
     ];
-    function suggestMeals() {
-      const raw = document.getElementById("fridgeInput").value.toLowerCase();
-      if (!raw.trim()) return;
-      const matches = recipeDB.filter(r => r.keys.some(k => raw.includes(k)));
-      document.getElementById("fridgeResult").innerHTML = matches.length ? matches.map(m => `<div class="list-row"><div><strong style="color:var(--gold);">🍽 ${m.name}</strong><div class="muted">Орц: ${m.keys.join(", ")}</div></div></div>`).join("") : `<div class="muted">Таарах орц олдсонгүй.</div>`;
+    function suggestMeals34() {
+      const q = document.getElementById("fridgeInput").value.toLowerCase();
+      const hits = meals34.filter(m => m.keys.some(k => q.includes(k)));
+      const list = hits.length ? hits : meals34;
+      document.getElementById("fridgeResult").innerHTML = list.map(m => `<div class="list-row"><div><strong style="color:var(--gold);">🍽 ${m.name}</strong><div class="muted">3–4 хүний орц: ${m.portion}</div></div></div>`).join("");
     }
-    const weeklyMeals = [["Даваа","Үхрийн мах, төмс, луувантай шөл"],["Мягмар","Тахианы гуяны жигнэмэг + брокколи, будаа"],["Лхагва","Цуйван (ногоо ихтэй, тос багатай)"],["Пүрэв","Байцааны салат + ууранд жигнэсэн мах"],["Баасан","Гурилтай шөл + аарцтай цай"],["Бямба","Банштай цай эсвэл гэр бүлийн бууз"],["Ням","Ногоотой шарсан мах + гэрийн тараг"]];
-    function renderMeals() { document.getElementById("mealList").innerHTML = weeklyMeals.map(([d, m]) => `<div class="list-row"><div><strong style="color:var(--gold);">${d}:</strong> ${m}</div></div>`).join(""); }
-    function renderShop() { document.getElementById("shopList").innerHTML = state.shop.map(s => `<div class="list-row ${s.done ? "done" : ""}"><label class="check-wrap"><input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleShop(${s.id})" /><div><div>${s.text}</div><div class="muted">${s.cat}</div></div></label><button class="btn btn-sm btn-danger" onclick="delShop(${s.id})">✕</button></div>`).join(""); }
-    function addShopItem() { const text = document.getElementById("shopItem").value.trim(); if (!text) return; state.shop.unshift({ id: Date.now(), text, cat: document.getElementById("shopCat").value, done: false }); document.getElementById("shopItem").value = ""; save(); renderShop(); }
-    function toggleShop(id) { const s = state.shop.find(x => x.id === id); if (s) s.done = !s.done; save(); renderShop(); }
-    function delShop(id) { state.shop = state.shop.filter(x => x.id !== id); save(); renderShop(); }
+    function renderShop() { document.getElementById("shopList").innerHTML = state.shop.map(s => `<div class="list-row ${s.done?"done":""}"><label class="check-wrap"><input type="checkbox" ${s.done?"checked":""} onchange="toggleShop(${s.id})"/><span>${s.text}</span></label><button class="btn btn-sm btn-danger" onclick="delShop(${s.id})">✕</button></div>`).join(""); }
+    function addShopItem() { const v = document.getElementById("shopItem").value.trim(); if (!v) return; state.shop.unshift({ id: Date.now(), text: v, done: false }); document.getElementById("shopItem").value=""; save(); renderShop(); }
+    function toggleShop(id) { const s = state.shop.find(x=>x.id===id); if(s) s.done=!s.done; save(); renderShop(); }
+    function delShop(id) { state.shop = state.shop.filter(x=>x.id!==id); save(); renderShop(); }
 
-    const reelsSchedule = [
-      ["Даваа · 19:00","Мөнгө хэмнэх рефлекс","“Байр үзэхэд хамгийн түрүүнд шалгах зүйл” — 20 сек."],
-      ["Мягмар · 12:30","Харьцуулах рефлекс","“Яг ижил үнэтэй 2 байрны ялгаа” — тоо зэрэгцүүл."],
-      ["Лхагва · 19:30","Итгэл төрүүлэх рефлекс","Өглөөний кофе, баримт шалгаж буй богино кадрууд."],
-      ["Пүрэв · 18:30","Сониуч зангийн рефлекс","“Энэ дүүргийн нууц давуу тал юу вэ?”"],
-      ["Баасан · 19:00","Мөрөөдлийн тусгал","Нар туссан цонх, зочны өрөөнөөс эхэлсэн tour."],
-      ["Бямба · 13:00","Гэр бүлийн аюулгүй байдал","Хүүхэдтэй айлд тохирох орц, сургуулийн 1 зөвлөгөө."],
-      ["Ням · 20:00","Коммент өдөөх CTA","“Танайх одоо аль дүүрэгт амьдарч байна?”"]
+    // Reels
+    const reelsData = [
+      ["Даваа · 19:00","Алдагдлаас сэргийлэх","Байр үзэхэд заавал шалгах 3 зүйл (20 сек)."],
+      ["Мягмар · 12:30","Харьцуулах","Ижил үнэтэй 2 байрны зөрүүг тоогоор харьцуул."],
+      ["Лхагва · 19:30","Итгэл","Гэрээ, баримт шалгаж буй богино кадрууд."],
+      ["Пүрэв · 18:30","Сониуч зан","Дүүргийн давуу талыг 1 асуултаар эхэл."],
+      ["Баасан · 19:00","Төсөөлөл","Гэрэлтэй зочны өрөөнөөс эхэлсэн tour."],
+      ["Бямба · 13:00","Гэр бүл","Хүүхэдтэй айлд тохирох орцны зөвлөгөө."],
+      ["Ням · 20:00","Хэлэлцүүлэг","“Танайх одоо аль дүүрэгт байна?” CTA."]
     ];
-    function renderReels() { document.getElementById("reelsScheduleTable").innerHTML = reelsSchedule.map(([d,t,how],i) => `<tr><td><strong>${d}</strong></td><td><span class="badge badge-sold">${t}</span></td><td>${how}</td><td><input type="checkbox" ${state.reelsDone[i] ? "checked" : ""} onchange="toggleReel(${i})" style="width:18px;height:18px;accent-color:var(--gold);" /></td></tr>`).join(""); }
+    function renderReels() { document.getElementById("reelsScheduleTable").innerHTML = reelsData.map(([d,r,h],i) => `<tr><td><strong>${d}</strong></td><td><span class="badge badge-sold">${r}</span></td><td>${h}</td><td><input type="checkbox" ${state.reelsDone[i]?"checked":""} onchange="toggleReel(${i})" style="width:18px;height:18px;accent-color:var(--gold);"/></td></tr>`).join(""); }
     function toggleReel(i) { state.reelsDone[i] = !state.reelsDone[i]; save(); }
 
-    function fmt(n) { return Number(n || 0).toLocaleString("mn-MN") + " ₮"; }
-    function renderMustBuy() { document.getElementById("mustBuyList").innerHTML = state.mustBuy.map(m => `<div class="list-row ${m.done ? "done" : ""}"><label class="check-wrap"><input type="checkbox" ${m.done ? "checked" : ""} onchange="toggleMustBuy(${m.id})" /><div><div>${m.text}</div><div class="muted">${fmt(m.cost)}</div></div></label><button class="btn btn-sm btn-danger" onclick="delMustBuy(${m.id})">✕</button></div>`).join(""); }
-    function addMustBuy() { const text = document.getElementById("mustBuyText").value.trim(); if (!text) return; state.mustBuy.unshift({ id: Date.now(), text, cost: Number(document.getElementById("mustBuyCost").value) || 0, done: false }); document.getElementById("mustBuyText").value = ""; document.getElementById("mustBuyCost").value = ""; save(); renderMustBuy(); }
-    function toggleMustBuy(id) { const m = state.mustBuy.find(x => x.id === id); if (m) m.done = !m.done; save(); renderMustBuy(); }
-    function delMustBuy(id) { state.mustBuy = state.mustBuy.filter(x => x.id !== id); save(); renderMustBuy(); }
+    // Finance, OCR lines, Chart, Loans
+    function renderExpenseChart() {
+      const map = {};
+      state.finance.filter(f => f.type === "expense").forEach(f => map[f.cat||"Бусад"] = (map[f.cat||"Бусад"]||0) + f.amount);
+      const entries = Object.entries(map).sort((a,b) => b[1]-a[1]);
+      const max = entries[0] ? entries[0][1] : 1;
+      document.getElementById("expenseChart").innerHTML = entries.length ? entries.map(([k,v]) => `
+        <div class="chart-bar-row">
+          <div class="chart-bar-label"><span>${k}</span><strong style="color:var(--gold);">${fmt(v)}</strong></div>
+          <div class="progress-wrap" style="margin:0;"><div class="progress-bar" style="width:${Math.round(v/max*100)}%"></div></div>
+        </div>
+      `).join("") : `<div class="muted">Зарлагын дата алга.</div>`;
+    }
+    async function runReceiptOCR(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const img = document.getElementById("ocrImgPreview"); img.src = URL.createObjectURL(file); img.style.display = "block";
+      document.getElementById("ocrStatus").textContent = "OCR уншиж байна...";
+      try {
+        const res = await Tesseract.recognize(file, "eng");
+        document.getElementById("receiptText").value = res.data.text || "";
+        extractReceiptLines();
+        document.getElementById("ocrStatus").textContent = "Уншсан мөрүүдийг доор задлав.";
+      } catch {
+        document.getElementById("ocrStatus").textContent = "OCR уншиж чадсангүй — доор гараар мөр нэмээрэй.";
+      }
+    }
+    function extractReceiptLines() {
+      const lines = (document.getElementById("receiptText").value || "").split("\n").map(l => l.trim()).filter(Boolean);
+      parsedLines = lines.map((l, i) => {
+        const m = l.replace(/,/g,"").match(/(\d{3,}(?:\.\d{1,2})?)\s*$/);
+        const amt = m ? Math.round(Number(m[1])) : 0;
+        const name = m ? l.slice(0, m.index).trim() || `Мөр ${i+1}` : l;
+        return { id: Date.now()+i, name, amount: amt, cat: "Хүнс" };
+      }).filter(x => x.amount > 0);
+      renderParsedLines();
+    }
+    function addParsedRowManual() { parsedLines.push({ id: Date.now(), name: "Шинэ бараа", amount: 0, cat: "Хүнс" }); renderParsedLines(); }
+    function renderParsedLines() {
+      document.getElementById("parsedLinesTable").innerHTML = parsedLines.map((p,i) => `
+        <tr>
+          <td><input value="${p.name}" onchange="parsedLines[${i}].name=this.value" /></td>
+          <td><input type="number" value="${p.amount}" onchange="parsedLines[${i}].amount=Number(this.value)||0" /></td>
+          <td><input value="${p.cat}" onchange="parsedLines[${i}].cat=this.value" /></td>
+          <td><button class="btn btn-sm btn-danger" onclick="parsedLines.splice(${i},1);renderParsedLines()">✕</button></td>
+        </tr>
+      `).join("");
+    }
+    function commitParsedLines() {
+      parsedLines.filter(p => p.amount > 0).forEach(p => state.finance.unshift({ id: Date.now()+Math.random(), type: "expense", cat: p.cat||"Хүнс", title: p.name, amount: p.amount, date: todayStr }));
+      parsedLines = []; renderParsedLines(); save(); renderFinance();
+    }
+
+    function setLoanSort(s) {
+      loanSort = s;
+      ["sortDesc","sortAsc","sortDate"].forEach(id => document.getElementById(id).classList.remove("active"));
+      document.getElementById(s==="desc"?"sortDesc":s==="asc"?"sortAsc":"sortDate").classList.add("active");
+      renderLoans();
+    }
+    function renderLoans() {
+      const list = [...state.loans];
+      if (loanSort === "desc") list.sort((a,b) => b.amount - a.amount);
+      else if (loanSort === "asc") list.sort((a,b) => a.amount - b.amount);
+      else list.sort((a,b) => (a.date||"").localeCompare(b.date||""));
+      document.getElementById("loanTable").innerHTML = list.map(l => `<tr><td><strong>${l.bank}</strong></td><td style="color:var(--gold);font-weight:700;">${fmt(l.amount)}</td><td>${l.date||"-"}</td><td><button class="btn btn-sm btn-danger" onclick="delLoan(${l.id})">✕</button></td></tr>`).join("");
+    }
+    function addLoan() {
+      const bank = document.getElementById("loanBank").value.trim(), amount = Number(document.getElementById("loanAmount").value);
+      if (!bank || !amount) return;
+      state.loans.push({ id: Date.now(), bank, amount, date: document.getElementById("loanDate").value || todayStr });
+      document.getElementById("loanBank").value = ""; document.getElementById("loanAmount").value = "";
+      save(); renderLoans();
+    }
+    function delLoan(id) { state.loans = state.loans.filter(l=>l.id!==id); save(); renderLoans(); }
 
     function renderFinance() {
-      let inc = 0, exp = 0, loan = 0;
-      state.finance.forEach(f => { if (f.type === "income") inc += f.amount; else if (f.type === "expense") exp += f.amount; else loan += f.amount; });
-      document.getElementById("finIncome").textContent = fmt(inc);
-      document.getElementById("finExpense").textContent = fmt(exp);
-      document.getElementById("finLoan").textContent = fmt(loan);
-      const labels = { income: "Орлого", expense: "Зарлага/Төлбөр", loan: "Зээл төлөлт" };
-      document.getElementById("financeTable").innerHTML = state.finance.map(f => `<tr><td>${f.date}</td><td><span class="badge ${f.type === "income" ? "badge-active" : f.type === "loan" ? "badge-sold" : "badge-removed"}">${labels[f.type]}</span></td><td>${f.title}</td><td style="font-weight:700;color:${f.type === "income" ? "var(--green)" : "var(--text)"};">${fmt(f.amount)}</td><td><button class="btn btn-sm btn-danger" onclick="delFin(${f.id})">✕</button></td></tr>`).join("");
+      document.getElementById("financeTable").innerHTML = state.finance.map(f => `<tr><td>${f.date}</td><td><span class="badge ${f.type==="income"?"badge-active":"badge-removed"}">${f.type==="income"?"Орлого":"Зарлага"}</span></td><td>${f.cat||"-"}</td><td>${f.title}</td><td style="font-weight:700;">${fmt(f.amount)}</td><td><button class="btn btn-sm btn-danger" onclick="delFin(${f.id})">✕</button></td></tr>`).join("");
+      renderExpenseChart();
     }
     function addFinanceManual() {
-      const amount = Number(document.getElementById("finAmount").value);
-      const title = document.getElementById("finTitle").value.trim() || "Гүйлгээ";
-      if (!amount) return;
-      state.finance.unshift({ id: Date.now(), type: document.getElementById("finType").value, title, amount, date: document.getElementById("finDate").value || todayStr });
+      const amt = Number(document.getElementById("finAmount").value); if (!amt) return;
+      state.finance.unshift({ id: Date.now(), type: document.getElementById("finType").value, cat: document.getElementById("finCat").value.trim()||"Бусад", title: document.getElementById("finTitle").value.trim()||"Гүйлгээ", amount: amt, date: todayStr });
       document.getElementById("finAmount").value = ""; document.getElementById("finTitle").value = "";
       save(); renderFinance();
     }
-    function delFin(id) { state.finance = state.finance.filter(x => x.id !== id); save(); renderFinance(); }
+    function delFin(id) { state.finance = state.finance.filter(f=>f.id!==id); save(); renderFinance(); }
 
-    async function runReceiptOCR(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = document.getElementById("ocrImgPreview");
-      img.src = URL.createObjectURL(file);
-      img.style.display = "block";
-      document.getElementById("ocrStatus").textContent = "OCR уншиж байна (хэдхэн секунд хүлээнэ үү)...";
-      try {
-        const res = await Tesseract.recognize(file, "eng");
-        const text = (res.data.text || "").trim();
-        document.getElementById("receiptText").value = text;
-        const nums = text.replace(/,/g, "").match(/\d{3,}(?:\.\d{1,2})?/g);
-        if (nums && nums.length) {
-          const best = nums.map(Number).sort((a, b) => b - a)[0];
-          document.getElementById("finAmount").value = Math.round(best);
-        }
-        document.getElementById("finTitle").value = file.name.replace(/\.[^/.]+$/, "");
-        document.getElementById("ocrStatus").textContent = "OCR уншиж дууслаа. Дүн, тайлбараа шалгаад бүртгээрэй.";
-      } catch (err) {
-        document.getElementById("ocrStatus").textContent = "Сүлжээ эсвэл зургийн чанараас болж OCR уншсангүй. Текст/дүнгээ гараар оруулаарай.";
-      }
+    // Mortgage calculator
+    function applyBankPreset() { const v = document.getElementById("bankPreset").value; if (v !== "custom") document.getElementById("calcRate").value = v; calcMortgage(); }
+    function calcMortgage() {
+      const price = Number(document.getElementById("calcPrice").value)||0;
+      const downPct = Number(document.getElementById("calcDownPct").value)||0;
+      const years = Number(document.getElementById("calcYears").value)||1;
+      const rate = Number(document.getElementById("calcRate").value)||0;
+      const principal = price * (1 - downPct/100);
+      const r = rate / 100 / 12, n = years * 12;
+      const monthly = r > 0 ? principal * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1) : principal/n;
+      const total = monthly * n, interest = total - principal;
+      document.getElementById("calcResult").innerHTML = `
+        <div class="card"><div class="muted">Сарын төлөлт</div><div class="stat-num" style="color:var(--gold);">${fmt(Math.round(monthly))}</div></div>
+        <div class="card"><div class="muted">Нийт хүү</div><div class="stat-num" style="color:var(--red);">${fmt(Math.round(interest))}</div></div>
+        <div class="card"><div class="muted">Зээлийн үндсэн дүн</div><div class="stat-num" style="color:var(--green);">${fmt(Math.round(principal))}</div></div>
+      `;
     }
 
-    function parseAndAddText() {
-      const txt = document.getElementById("receiptText").value.trim();
-      if (!txt) return;
-      const numMatch = txt.replace(/,/g, "").match(/\d{3,}/);
-      const amount = numMatch ? Number(numMatch[0]) : Number(document.getElementById("finAmount").value) || 0;
-      if (!amount) return alert("Текстээс дүн олдсонгүй. Дүнгийн нүдэнд гараар бичнэ үү.");
-      const type = /зээл|loan/i.test(txt) ? "loan" : (txt.includes("+") || /орлого|deposit/i.test(txt)) ? "income" : "expense";
-      state.finance.unshift({ id: Date.now(), type, title: txt.replace(/\s+/g, " ").slice(0, 50), amount, date: todayStr });
-      document.getElementById("receiptText").value = "";
-      save(); renderFinance();
-    }
-
-    renderHoroscope(); renderFamilyTasks(); renderMarket(); renderListings(); renderCleaning(); renderMeals(); renderShop(); renderReels(); renderMustBuy(); renderFinance();
+    renderWeather(); renderCalendar(); renderCalls(); renderMarket(); renderListings(); renderCleaning(); suggestMeals34(); renderShop(); renderReels(); renderLoans(); renderFinance(); calcMortgage();
   </script>
 </body>
 </html>
