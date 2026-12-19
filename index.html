@@ -3,174 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NASAA Life & Agent Hub</title>
+  <title>Nasaa Life style</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg-1: #1a1025;
-      --bg-2: #2d1b4e;
-      --bg-3: #4a2c6d;
-      --card: rgba(34, 20, 56, 0.85);
-      --border: rgba(245, 200, 76, 0.26);
-      --gold: #f5c84c;
-      --text: #f7f3ff;
-      --muted: #cbbdd9;
-      --green: #4ade80;
-      --red: #fb7185;
-      --radius: 18px;
+      --bg-1: #211124; --bg-2: #3b1d3e; --bg-3: #5c2c58;
+      --card: rgba(48, 23, 52, 0.82); --border: rgba(245, 208, 138, 0.34);
+      --gold: #f5d08a; --rose: #f3c6d8; --text: #fdf7fb; --muted: #e3cad7;
+      --green: #6ee7b7; --red: #fda4af; --radius: 20px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 10%, rgba(245, 200, 76, 0.16), transparent 32%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.24), transparent 36%),
+        radial-gradient(circle at 12% 10%, rgba(243, 198, 216, 0.22), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(245, 208, 138, 0.22), transparent 36%),
         linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
-      min-height: 100vh;
-      padding-bottom: 84px;
-      overflow-x: hidden;
+      min-height: 100vh; padding-bottom: 84px; overflow-x: hidden;
     }
-
     .sky-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .north-star-bg {
-      position: absolute; top: 18px; right: 5%; width: 64px; height: 64px;
-      opacity: 0.6; filter: drop-shadow(0 0 18px rgba(245, 200, 76, 0.85));
-      animation: twinkle 4s ease-in-out infinite;
-    }
-    .swallow-flock {
-      position: absolute; top: 28px; left: 3%; width: 230px; height: 86px;
-      opacity: 0.68; filter: drop-shadow(0 0 10px rgba(245, 200, 76, 0.35));
-    }
-    @keyframes twinkle {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.08); opacity: 0.85; }
-    }
-
-    .container { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px 16px 32px; }
-
+    .north-star-bg { position: absolute; top: 18px; right: 5%; width: 62px; height: 62px; opacity: 0.65; filter: drop-shadow(0 0 18px rgba(245, 208, 138, 0.85)); }
+    .swallow-flock { position: absolute; top: 26px; left: 3%; width: 220px; height: 82px; opacity: 0.72; }
+    .container { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 18px 16px 32px; }
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 18px; padding: 18px 20px;
-      background: linear-gradient(135deg, rgba(45, 27, 78, 0.9), rgba(74, 44, 109, 0.64));
-      border: 1px solid var(--border); border-radius: 22px; backdrop-filter: blur(14px);
+      margin-bottom: 18px; padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(69, 32, 74, 0.88), rgba(114, 54, 96, 0.62));
+      border: 1px solid var(--border); border-radius: 24px; backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(15, 5, 18, 0.35);
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
-      width: 54px; height: 54px; border-radius: 14px;
-      background: rgba(245, 200, 76, 0.14); border: 1px solid rgba(245, 200, 76, 0.44);
-      display: grid; place-items: center; box-shadow: 0 0 22px rgba(245, 200, 76, 0.25);
+      width: 52px; height: 52px; border-radius: 16px; background: rgba(243, 198, 216, 0.16);
+      border: 1px solid rgba(245, 208, 138, 0.5); display: grid; place-items: center;
     }
-    .brand h1 { font-size: 1.35rem; letter-spacing: 0.5px; color: var(--gold); font-weight: 800; }
+    .brand h1 { font-size: 1.38rem; color: var(--rose); font-weight: 700; letter-spacing: 0.4px; }
     .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .header-date { text-align: right; font-size: 0.82rem; color: var(--muted); }
-    .header-date strong { display: block; color: var(--text); font-size: 0.94rem; }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none;
-    }
+    .header-date strong { display: block; color: var(--gold); font-size: 0.96rem; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 0 0 auto; padding: 10px 16px; border-radius: 999px;
-      border: 1px solid var(--border); background: rgba(26, 16, 37, 0.72);
-      color: var(--muted); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(34, 17, 36, 0.72); color: var(--muted); font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold), #e5a93c);
-      color: #1a1025; border-color: var(--gold); box-shadow: 0 4px 16px rgba(245, 200, 76, 0.3);
-    }
-
-    .panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--rose), var(--gold)); color: #241026; border-color: var(--gold); }
+    .panel { display: none; }
     .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
     .grid { display: grid; gap: 16px; }
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; backdrop-filter: blur(12px);
-    }
-    .card h2 {
-      font-size: 1.03rem; color: var(--gold); margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; backdrop-filter: blur(14px); }
+    .card h2 { font-size: 1.04rem; color: var(--rose); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .muted { color: var(--muted); font-size: 0.83rem; }
-
-    .form-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px; margin-bottom: 10px;
-    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16); background: rgba(18, 10, 28, 0.76);
-      color: var(--text); font-size: 0.89rem; outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(243,198,216,0.24);
+      background: rgba(24, 11, 27, 0.78); color: var(--text); font-size: 0.89rem; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    .btn {
-      padding: 10px 15px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, var(--gold), #e5a93c);
-      color: #1a1025; font-weight: 700; font-size: 0.86rem; cursor: pointer;
-    }
-    .btn-ghost {
-      background: rgba(245, 200, 76, 0.12); color: var(--gold);
-      border: 1px solid rgba(245, 200, 76, 0.36);
-    }
+    .btn { padding: 10px 15px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--rose), var(--gold)); color: #241026; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-ghost { background: rgba(243, 198, 216, 0.14); color: var(--gold); border: 1px solid rgba(245, 208, 138, 0.4); }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 8px; }
-    .btn-danger {
-      background: rgba(251, 113, 133, 0.16); color: var(--red);
-      border: 1px solid rgba(251, 113, 133, 0.3);
-    }
-
+    .btn-danger { background: rgba(253, 164, 175, 0.16); color: var(--red); border: 1px solid rgba(253, 164, 175, 0.35); }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
-    .badge-active { background: rgba(74, 222, 128, 0.16); color: var(--green); }
-    .badge-sold { background: rgba(245, 200, 76, 0.2); color: var(--gold); }
-    .badge-removed { background: rgba(251, 113, 133, 0.18); color: var(--red); }
-
-    /* Calendar */
+    .badge-active { background: rgba(110, 231, 183, 0.16); color: var(--green); }
+    .badge-sold { background: rgba(245, 208, 138, 0.22); color: var(--gold); }
+    .badge-removed { background: rgba(253, 164, 175, 0.18); color: var(--red); }
+    .weather-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; margin-bottom: 16px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(243,198,216,0.14), rgba(245,208,138,0.1));
+      border: 1px solid var(--border);
+    }
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-dow { text-align: center; font-size: 0.76rem; color: var(--gold); padding: 4px 0; }
     .cal-day {
-      min-height: 58px; padding: 6px; border-radius: 12px;
-      background: rgba(18, 10, 28, 0.56); border: 1px solid rgba(255,255,255,0.08);
-      cursor: pointer; font-size: 0.82rem; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 58px; padding: 6px; border-radius: 12px; background: rgba(24, 11, 27, 0.56);
+      border: 1px solid rgba(243,198,216,0.12); cursor: pointer; font-size: 0.82rem; display: flex; flex-direction: column; justify-content: space-between;
     }
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day.today { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,200,76,0.45); }
-    .cal-day.selected { background: rgba(245, 200, 76, 0.2); border-color: var(--gold); }
+    .cal-day.today { border-color: var(--gold); }
+    .cal-day.selected { background: rgba(243, 198, 216, 0.22); border-color: var(--rose); }
     .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); align-self: flex-end; }
-
     .item-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .list-row {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; background: rgba(18, 10, 28, 0.58);
-      border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 10px 12px; background: rgba(24, 11, 27, 0.58); border: 1px solid rgba(243,198,216,0.12); border-radius: 12px;
     }
     .list-row.done { opacity: 0.58; text-decoration: line-through; }
     .check-wrap { display: flex; align-items: flex-start; gap: 10px; flex: 1; cursor: pointer; }
     .check-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); margin-top: 2px; flex-shrink: 0; }
-
-    .progress-wrap { height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, #c084fc, var(--gold)); transition: width 0.25s ease; }
-
+    .progress-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold)); transition: width 0.25s ease; }
     .dropzone {
-      display: block; border: 1.5px dashed rgba(245, 200, 76, 0.5);
-      background: rgba(245, 200, 76, 0.06); border-radius: 16px;
-      padding: 14px; text-align: center; cursor: pointer; margin-bottom: 10px;
+      display: block; border: 1.5px dashed rgba(245, 208, 138, 0.55); background: rgba(243, 198, 216, 0.08);
+      border-radius: 16px; padding: 14px; text-align: center; cursor: pointer; margin-bottom: 10px;
     }
     .dropzone input { display: none; }
-
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(243,198,216,0.12); vertical-align: top; }
     th { color: var(--gold); font-weight: 600; }
     .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .stat-num { font-size: 1.28rem; font-weight: 800; margin-top: 4px; }
-    .file-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(245,200,76,0.35); margin-right: 6px; margin-top: 4px; }
+    .file-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(245,208,138,0.4); margin-right: 6px; margin-top: 4px; }
     .ocr-img { max-width: 100%; max-height: 170px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 8px; display: none; }
     .chart-bar-row { margin-bottom: 10px; }
     .chart-bar-label { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 4px; }
@@ -179,12 +117,11 @@
 <body>
   <div class="sky-bg">
     <svg class="north-star-bg" viewBox="0 0 100 100" fill="none">
-      <path d="M50 2 L58 40 L96 50 L58 60 L50 98 L42 60 L4 50 L42 40 Z" fill="#f5c84c"/>
-      <circle cx="50" cy="50" r="8" fill="#fff7d6"/>
+      <path d="M50 2 L58 40 L96 50 L58 60 L50 98 L42 60 L4 50 L42 40 Z" fill="#f5d08a"/>
+      <circle cx="50" cy="50" r="8" fill="#fdf7fb"/>
     </svg>
-    <svg class="swallow-flock" viewBox="0 0 280 95" fill="none" stroke="#f5c84c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 52 C42 26, 68 28, 86 48 C104 24, 130 18, 152 38 C130 40, 112 46, 98 58 L122 76 L92 64 L64 78 L82 58 C60 48, 38 48, 18 52 Z" fill="rgba(245,200,76,0.22)"/>
-      <path d="M168 30 C184 14, 202 15, 214 28 C226 14, 244 10, 258 24 C244 25, 232 29, 222 37 L238 49 L218 41 L199 50 L211 37 C197 31, 182 30, 168 30 Z" fill="rgba(245,200,76,0.16)"/>
+    <svg class="swallow-flock" viewBox="0 0 280 95" fill="none" stroke="#f3c6d8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 52 C42 26, 68 28, 86 48 C104 24, 130 18, 152 38 C130 40, 112 46, 98 58 L122 76 L92 64 L64 78 L82 58 C60 48, 38 48, 18 52 Z" fill="rgba(243,198,216,0.22)"/>
     </svg>
   </div>
 
@@ -192,14 +129,13 @@
     <header>
       <div class="brand">
         <div class="brand-icon">
-          <svg width="34" height="34" viewBox="0 0 120 100" fill="none">
-            <path d="M68 6 L77 39 L110 49 L77 59 L68 92 L59 59 L26 49 L59 39 Z" fill="#f5c84c"/>
-            <path d="M8 54 C24 38, 39 40, 50 52 C60 41, 73 39, 84 48 C71 49, 60 53, 52 60 L64 70 L48 63 L32 71 L42 60 C30 55, 19 54, 8 54 Z" fill="#fff7d6"/>
+          <svg width="32" height="32" viewBox="0 0 120 100" fill="none">
+            <path d="M68 6 L77 39 L110 49 L77 59 L68 92 L59 59 L26 49 L59 39 Z" fill="#f5d08a"/>
           </svg>
         </div>
         <div>
-          <h1>NASAA Life & Agent Hub</h1>
-          <p>Үүрийн гэгээ · Алтан гадас · Хараацайн өөдрөг орон зай</p>
+          <h1>Nasaa Life style</h1>
+          <p>Үл хөдлөх · Хуанли · Ухаалаг санхүү</p>
         </div>
       </div>
       <div class="header-date">
@@ -209,27 +145,22 @@
     </header>
 
     <nav class="tabs" id="mainTabs">
-      <button class="tab-btn active" data-tab="calendar">📅 Календарь & Цаг агаар</button>
+      <button class="tab-btn active" data-tab="calendar">📅 Календарь</button>
       <button class="tab-btn" data-tab="realestate">🏢 Үл хөдлөх & Дуудлага</button>
       <button class="tab-btn" data-tab="cleaning">🧹 Цэвэрлэгээ</button>
-      <button class="tab-btn" data-tab="food">🍲 Хоол (3–4 порц)</button>
       <button class="tab-btn" data-tab="reels">🎬 Reels Хуваарь</button>
       <button class="tab-btn" data-tab="finance">💳 Санхүү & Зээл</button>
       <button class="tab-btn" data-tab="calc">🧮 Зээлийн тооцоолуур</button>
     </nav>
 
-    <!-- 1. КАЛЕНДАРЬ & ЦАГ АГААР -->
     <section id="calendar" class="panel active">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>🌤 Өнөөдрийн цаг агаар (Улаанбаатар)</h2>
-        <div class="form-row" style="align-items:center;">
-          <input id="weatherTemp" placeholder="Хэм (жнь: -18°C)" />
-          <input id="weatherDesc" placeholder="Нөхцөл (жнь: Нартай, салхи бага)" />
-          <button class="btn btn-sm" onclick="saveWeather()">Хадгалах</button>
+      <div class="weather-strip">
+        <div>
+          <div class="muted">Улаанбаатар · Автомат цаг агаар (Open-Meteo)</div>
+          <strong id="weatherLiveText" style="font-size:1.05rem; color:var(--gold);">Ачааллаж байна...</strong>
         </div>
-        <div id="weatherDisplay" style="font-size:1.05rem; color:var(--gold); font-weight:700;"></div>
+        <button class="btn btn-sm btn-ghost" onclick="fetchWeather(true)">↻ Шинэчлэх</button>
       </div>
-
       <div class="grid grid-2">
         <div class="card">
           <div class="cal-head">
@@ -239,11 +170,10 @@
           </div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
-
         <div class="card">
           <h2>📝 <span id="selectedDateLabel">--</span> өдрийн тэмдэглэл</h2>
           <div class="form-row">
-            <input id="calNoteInput" placeholder="Уулзалт, захиас, тэмдэглэл бичих..." />
+            <input id="calNoteInput" placeholder="Уулзалт, захиас, тэмдэглэл..." />
             <button class="btn" onclick="addCalNote()">+ Нэмэх</button>
           </div>
           <div class="item-list" id="calNoteList"></div>
@@ -251,14 +181,13 @@
       </div>
     </section>
 
-    <!-- 2. ҮЛ ХӨДЛӨХ & ДУУДЛАГА -->
     <section id="realestate" class="panel">
       <div class="card" style="margin-bottom:16px;">
         <h2>📞 Харилцагчийн дуудлагын хурдан бүртгэл</h2>
         <div class="form-row">
           <input id="callDate" type="date" />
           <input id="callPlace" placeholder="Хаана (дүүрэг/хотхон)" />
-          <input id="callTerms" placeholder="Ямар нөхцөлөөр (үнэ, зээл, бэлэн)" />
+          <input id="callTerms" placeholder="Нөхцөл (үнэ, зээл, бэлэн)" />
           <input id="callInterest" placeholder="Юу сонирхож байгаа" />
           <button class="btn" onclick="addCallLog()">+ Бүртгэх</button>
         </div>
@@ -270,40 +199,26 @@
         </div>
       </div>
 
-      <div class="grid grid-2" style="margin-bottom:16px;">
-        <div class="card">
-          <h2>📊 Зах зээлийн тэмдэглэл (Гараар оруулна)</h2>
-          <div class="form-row">
-            <input id="mkDistrict" placeholder="Дүүрэг / Хотхон" />
-            <input id="mkPrice" type="number" step="0.01" placeholder="Медиан 1 м² (сая ₮)" />
-            <button class="btn btn-sm" onclick="addMarketEntry()">+ Нэмэх</button>
-          </div>
-          <div class="item-list" id="marketList"></div>
+      <div class="card" style="margin-bottom:16px;">
+        <h2>➕ Шинэ жагсаалт (List) + Зураг/Баримт</h2>
+        <div class="form-row">
+          <select id="propSide">
+            <option value="mine">Миний өөрийн list</option>
+            <option value="buyer">Өөр агентын (Buyer тал)</option>
+          </select>
+          <input id="propDistrict" placeholder="Дүүрэг" />
+          <input id="propTitle" placeholder="Хотхон / Байршил" />
+          <input id="propPrice" type="number" placeholder="Үнэ (сая ₮)" />
         </div>
-
-        <div class="card">
-          <h2>➕ Шинэ жагсаалт (List) + Зураг/Баримт</h2>
-          <div class="form-row">
-            <select id="propSide">
-              <option value="mine">Миний өөрийн list</option>
-              <option value="buyer">Өөр агентын (Buyer тал)</option>
-            </select>
-            <input id="propDistrict" placeholder="Дүүрэг" />
-          </div>
-          <div class="form-row">
-            <input id="propTitle" placeholder="Хотхон / Байршил" />
-            <input id="propPrice" type="number" placeholder="Үнэ (сая ₮)" />
-          </div>
-          <div class="form-row">
-            <input id="propDoneWork" placeholder="Хийгдсэн ажил" />
-            <input id="propTodoWork" placeholder="Хийх ажил" />
-          </div>
-          <label class="dropzone" for="propFiles">
-            <input type="file" id="propFiles" multiple accept="image/*,.pdf" onchange="previewPropFiles(event)" />
-            📎 <strong id="propFilesLabel">Зураг & бичиг баримт хавсаргах</strong>
-          </label>
-          <button class="btn" onclick="addListing()">List хадгалах</button>
+        <div class="form-row">
+          <input id="propDoneWork" placeholder="Хийгдсэн ажил" />
+          <input id="propTodoWork" placeholder="Хийх ажил" />
         </div>
+        <label class="dropzone" for="propFiles">
+          <input type="file" id="propFiles" multiple accept="image/*,.pdf" onchange="previewPropFiles(event)" />
+          📎 <strong id="propFilesLabel">Зураг & бичиг баримт хавсаргах</strong>
+        </label>
+        <button class="btn" onclick="addListing()">List хадгалах</button>
       </div>
 
       <div class="card">
@@ -320,10 +235,9 @@
       </div>
     </section>
 
-    <!-- 3. ЦЭВЭРЛЭГЭЭ -->
     <section id="cleaning" class="panel">
       <div class="card">
-        <h2>🧹 Гэр ахуй & Цэвэрлэгээний хуваарь</h2>
+        <h2>🧹 Цэвэрлэгээний хуваарь</h2>
         <div class="subtabs" id="cleanTabs">
           <button class="tab-btn active" data-freq="daily">Өдөр бүр</button>
           <button class="tab-btn" data-freq="weekly">7 хоног бүр</button>
@@ -340,30 +254,9 @@
       </div>
     </section>
 
-    <!-- 4. ХООЛ (3-4 ПОРЦ) -->
-    <section id="food" class="panel">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>🧊 Хөргөгчинд байгаа орц → 3–4 хүний порц</h2>
-        <div class="form-row">
-          <input id="fridgeInput" placeholder="Орцууд (жнь: тахиа, төмс, лууван, байцаа, өндөг)" />
-          <button class="btn" onclick="suggestMeals34()">3–4 порц гаргах</button>
-        </div>
-        <div id="fridgeResult" class="item-list"></div>
-      </div>
-      <div class="card">
-        <h2>🛒 Дэлгүүрийн checklist</h2>
-        <div class="form-row">
-          <input id="shopItem" placeholder="Авах зүйл..." />
-          <button class="btn" onclick="addShopItem()">+ Нэмэх</button>
-        </div>
-        <div class="item-list" id="shopList"></div>
-      </div>
-    </section>
-
-    <!-- 5. REELS ХУВААРЬ -->
     <section id="reels" class="panel">
       <div class="card">
-        <h2>🎬 7 хоногийн Reels төлөвлөгөө (Монгол рефлекс)</h2>
+        <h2>🎬 7 хоногийн Reels төлөвлөгөө</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Өдөр / Цаг</th><th>Рефлекс</th><th>Яаж хийх</th><th>Хийсэн</th></tr></thead>
@@ -373,16 +266,14 @@
       </div>
     </section>
 
-    <!-- 6. САНХҮҮ & ЗЭЭЛ (ТУСДАА) -->
     <section id="finance" class="panel">
       <div class="grid grid-2" style="margin-bottom:16px;">
         <div class="card">
-          <h2>📉 Зардлын бүтэц (График)</h2>
+          <h2>📉 Зардлын бүтэц</h2>
           <div id="expenseChart"></div>
         </div>
-
         <div class="card">
-          <h2>📸 Баримтын зураг → Мөр бүрээр (юу, хэдэн ₮)</h2>
+          <h2>📸 Баримтын зураг → Мөр бүрээр</h2>
           <label class="dropzone" for="receiptFile">
             <input type="file" id="receiptFile" accept="image/*" onchange="runReceiptOCR(event)" />
             <strong id="ocrStatus">Баримтын зураг оруулах</strong>
@@ -391,23 +282,23 @@
           <textarea id="receiptText" rows="3" placeholder="OCR-ийн текст эсвэл баримтын мөрүүд..."></textarea>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
             <button class="btn btn-sm btn-ghost" onclick="extractReceiptLines()">Мөрүүдийг задлах</button>
-            <button class="btn btn-sm" onclick="addParsedRowManual()">+ Гар мөр нэмэх</button>
+            <button class="btn btn-sm" onclick="addParsedRowManual()">+ Гар мөр</button>
           </div>
           <div class="table-wrap" style="margin-top:10px;">
             <table>
-              <thead><tr><th>Бараа / Нэр</th><th>Дүн (₮)</th><th>Ангилал</th><th></th></tr></thead>
+              <thead><tr><th>Бараа</th><th>Дүн (₮)</th><th>Ангилал</th><th></th></tr></thead>
               <tbody id="parsedLinesTable"></tbody>
             </table>
           </div>
-          <button class="btn" style="margin-top:10px;" onclick="commitParsedLines()">Бүгдийг санхүүд бүртгэх</button>
+          <button class="btn" style="margin-top:10px;" onclick="commitParsedLines()">Бүгдийг бүртгэх</button>
         </div>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h2>🏦 Зээлийн хэсэг (Тусдаа бүртгэл & Эрэмбэлэлт)</h2>
+        <h2>🏦 Зээлийн хэсэг</h2>
         <div class="form-row">
-          <input id="loanBank" placeholder="Банк / Апп (жнь: Хаан, Голомт, Storepay)" />
-          <input id="loanAmount" type="number" placeholder="Үлдэгдэл зээл (₮)" />
+          <input id="loanBank" placeholder="Банк / Апп" />
+          <input id="loanAmount" type="number" placeholder="Үлдэгдэл (₮)" />
           <input id="loanDate" type="date" />
           <button class="btn" onclick="addLoan()">+ Зээл нэмэх</button>
         </div>
@@ -428,7 +319,7 @@
         <h2>📑 Орлого / Зарлагын түүх</h2>
         <div class="form-row">
           <select id="finType"><option value="expense">Зарлага</option><option value="income">Орлого</option></select>
-          <input id="finCat" placeholder="Ангилал (Хүнс, Төлбөр, Ажил...)" />
+          <input id="finCat" placeholder="Ангилал" />
           <input id="finTitle" placeholder="Тайлбар" />
           <input id="finAmount" type="number" placeholder="Дүн (₮)" />
           <button class="btn" onclick="addFinanceManual()">+ Нэмэх</button>
@@ -442,53 +333,43 @@
       </div>
     </section>
 
-    <!-- 7. ЗЭЭЛИЙН ТООЦООЛУУР -->
     <section id="calc" class="panel">
       <div class="card">
-        <h2>🧮 Орон сууцны энгийн зээлийн тооцоолуур</h2>
-        <p class="muted" style="margin-bottom:12px;">Банкны нэрээр жишиг хүү сонгох эсвэл өөрийн хүүгээ гараар оруулж бодно.</p>
+        <h2>🧮 Орон сууцны зээлийн тооцоолуур (mongo.mn/z/1221 жишиг)</h2>
         <div class="form-row">
-          <select id="bankPreset" onchange="applyBankPreset()">
-            <option value="custom">Өөрөө хүү оруулах</option>
-            <option value="14.4">Хаан банк (жишиг 14.4%)</option>
-            <option value="14.8">Голомт банк (жишиг 14.8%)</option>
-            <option value="15.0">ТДБ (жишиг 15.0%)</option>
-            <option value="14.6">Төрийн банк (жишиг 14.6%)</option>
+          <select id="bankSelect" onchange="applyBankConfig()">
+            <option value="p2929">Хөтөлбөр 1800-2929 (1.40%–1.55%/сар)</option>
+            <option value="p1646">Хөтөлбөр 1800-1646 (1.40%–1.80%/сар)</option>
+            <option value="p1977">Хөтөлбөр 1800-1977 (1.55%–1.70%/сар)</option>
+            <option value="p1917">Хөтөлбөр 1800-1917 (1.70%–1.80%/сар)</option>
+            <option value="custom">Гараар тохируулах</option>
           </select>
           <input id="calcPrice" type="number" value="300000000" placeholder="Байрны үнэ (₮)" />
-          <input id="calcDownPct" type="number" value="30" placeholder="Урьдчилгаа (%)" />
-          <input id="calcYears" type="number" value="20" placeholder="Хугацаа (жил)" />
-          <input id="calcRate" type="number" step="0.1" value="14.4" placeholder="Жилийн хүү (%)" />
+          <input id="calcDownPct" type="number" value="20" placeholder="Урьдчилгаа (%)" />
+          <select id="calcTermMonths" onchange="calcMortgage()"></select>
+          <input id="calcMonthlyRate" type="number" step="0.05" value="1.55" placeholder="Сарын хүү (%)" />
+          <input id="calcAnnualRate" type="number" step="0.01" value="18.60" placeholder="Жилийн хүү (%)" readonly />
           <button class="btn" onclick="calcMortgage()">Тооцоолох</button>
         </div>
+        <div class="muted" id="bankMetaNote"></div>
         <div class="grid grid-3" id="calcResult" style="margin-top:12px;"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORE_KEY = "nasaa_life_hub_v5";
+    const STORE_KEY = "nasaa_lifestyle_v7";
+    const WEATHER_CACHE_KEY = "nasaa_weather_cache_v1";
     const todayStr = new Date().toISOString().slice(0, 10);
-
     const defaultData = {
-      weather: { temp: "-18°C", desc: "Нартай, тогтуун" },
       calNotes: { [todayStr]: ["Үзүүлэх байрны гэрчилгээ шалгах"] },
-      calls: [{ id: 1, date: todayStr, place: "Баянгол", terms: "Ипотекийн зээл", interest: "2 өрөө 55-65м²" }],
-      marketNotes: [],
+      calls: [{ id: 1, date: todayStr, place: "Баянгол", terms: "Зээл", interest: "2 өрөө" }],
       listings: [{ id: 1, side: "mine", title: "King Tower 3 өрөө", district: "Хан-Уул", price: 460, doneWork: "Зураг авсан", todoWork: "Үзүүлэх", files: [] }],
       cleaning: { daily: [{ id: 1, text: "Гал тогоо арчих", done: false }], weekly: [{ id: 2, text: "Угаалгын өрөө", done: false }], monthly: [{ id: 3, text: "Хөшиг, хивс", done: false }], yearly: [{ id: 4, text: "Цонх угаах", done: false }] },
-      shop: [{ id: 1, text: "Үхрийн мах (800г)", done: false }],
       reelsDone: [false,false,false,false,false,false,false],
-      loans: [
-        { id: 1, bank: "Хаан банк", amount: 18500000, date: "2026-12-25" },
-        { id: 2, bank: "Storepay", amount: 1200000, date: "2026-12-20" }
-      ],
-      finance: [
-        { id: 1, type: "expense", cat: "Хүнс", title: "Мах, ногоо", amount: 145000, date: todayStr },
-        { id: 2, type: "expense", cat: "Төлбөр", title: "СӨХ", amount: 85000, date: todayStr }
-      ]
+      loans: [{ id: 1, bank: "Хаан банк", amount: 18500000, date: "2026-12-25" }],
+      finance: [{ id: 1, type: "expense", cat: "Хүнс", title: "Хүнсний дэлгүүр", amount: 145000, date: todayStr }]
     };
-
     let state = JSON.parse(localStorage.getItem(STORE_KEY)) || defaultData;
     let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDay = todayStr;
     let currentListTab = "mine", currentCleanFreq = "daily", loanSort = "desc";
@@ -510,26 +391,32 @@
       });
     });
 
-    // Weather
-    function renderWeather() {
-      document.getElementById("weatherTemp").value = state.weather.temp || "";
-      document.getElementById("weatherDesc").value = state.weather.desc || "";
-      document.getElementById("weatherDisplay").textContent = `${state.weather.temp || ""} · ${state.weather.desc || ""}`;
-    }
-    function saveWeather() {
-      state.weather = { temp: document.getElementById("weatherTemp").value.trim(), desc: document.getElementById("weatherDesc").value.trim() };
-      save(); renderWeather();
+    async function fetchWeather(force = false) {
+      const el = document.getElementById("weatherLiveText");
+      const cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || "null");
+      if (cached && !force && Date.now() - cached.ts < 30 * 60 * 1000) {
+        el.textContent = cached.text;
+        return;
+      }
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=47.9077&longitude=106.8832&current=temperature_2m,wind_speed_10m";
+        const res = await fetch(url);
+        const data = await res.json();
+        const t = data?.current?.temperature_2m;
+        const w = data?.current?.wind_speed_10m;
+        const text = `${t}°C · Салхи ${w} км/ц`;
+        el.textContent = text;
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), text }));
+      } catch {
+        el.textContent = cached ? `${cached.text} (кэш)` : "Сүлжээний мэдээлэл түр боломжгүй";
+      }
     }
 
-    // Calendar
     function changeMonth(d) { calMonth += d; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); }
     function renderCalendar() {
-      const first = new Date(calYear, calMonth, 1);
-      const last = new Date(calYear, calMonth + 1, 0);
-      const startDow = (first.getDay() + 6) % 7;
+      const first = new Date(calYear, calMonth, 1), last = new Date(calYear, calMonth + 1, 0), startDow = (first.getDay() + 6) % 7;
       document.getElementById("calTitle").textContent = `${calYear} оны ${calMonth + 1}-р сар`;
-      const dows = ["Да","Мя","Лх","Пү","Ба","Бя","Ня"];
-      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      let html = ["Да","Мя","Лх","Пү","Ба","Бя","Ня"].map(d => `<div class="cal-dow">${d}</div>`).join("");
       for (let i = 0; i < startDow; i++) html += `<div class="cal-day empty"></div>`;
       for (let day = 1; day <= last.getDate(); day++) {
         const ds = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
@@ -543,54 +430,24 @@
     function renderCalNotes() {
       document.getElementById("selectedDateLabel").textContent = selectedDay;
       const notes = state.calNotes[selectedDay] || [];
-      document.getElementById("calNoteList").innerHTML = notes.length ? notes.map((n,i) => `<div class="list-row"><span>${n}</span><button class="btn btn-sm btn-danger" onclick="delCalNote(${i})">✕</button></div>`).join("") : `<div class="muted">Энэ өдөр тэмдэглэл алга.</div>`;
+      document.getElementById("calNoteList").innerHTML = notes.length ? notes.map((n,i) => `<div class="list-row"><span>${n}</span><button class="btn btn-sm btn-danger" onclick="delCalNote(${i})">✕</button></div>`).join("") : `<div class="muted">Тэмдэглэл алга.</div>`;
     }
-    function addCalNote() {
-      const v = document.getElementById("calNoteInput").value.trim();
-      if (!v) return;
-      state.calNotes[selectedDay] = state.calNotes[selectedDay] || [];
-      state.calNotes[selectedDay].push(v);
-      document.getElementById("calNoteInput").value = "";
-      save(); renderCalendar();
-    }
+    function addCalNote() { const v = document.getElementById("calNoteInput").value.trim(); if (!v) return; state.calNotes[selectedDay] = state.calNotes[selectedDay] || []; state.calNotes[selectedDay].push(v); document.getElementById("calNoteInput").value=""; save(); renderCalendar(); }
     function delCalNote(i) { state.calNotes[selectedDay].splice(i,1); save(); renderCalendar(); }
 
-    // Calls
-    function renderCalls() {
-      document.getElementById("callTable").innerHTML = state.calls.map(c => `<tr><td>${c.date}</td><td>${c.place}</td><td>${c.terms}</td><td>${c.interest}</td><td><button class="btn btn-sm btn-danger" onclick="delCall(${c.id})">✕</button></td></tr>`).join("");
-    }
+    function renderCalls() { document.getElementById("callTable").innerHTML = state.calls.map(c => `<tr><td>${c.date}</td><td>${c.place}</td><td>${c.terms}</td><td>${c.interest}</td><td><button class="btn btn-sm btn-danger" onclick="delCall(${c.id})">✕</button></td></tr>`).join(""); }
     function addCallLog() {
-      const place = document.getElementById("callPlace").value.trim();
-      const interest = document.getElementById("callInterest").value.trim();
+      const place = document.getElementById("callPlace").value.trim(), interest = document.getElementById("callInterest").value.trim();
       if (!place && !interest) return;
       state.calls.unshift({ id: Date.now(), date: document.getElementById("callDate").value || todayStr, place, terms: document.getElementById("callTerms").value.trim(), interest });
-      ["callPlace","callTerms","callInterest"].forEach(id => document.getElementById(id).value = "");
-      save(); renderCalls();
+      ["callPlace","callTerms","callInterest"].forEach(id => document.getElementById(id).value = ""); save(); renderCalls();
     }
     function delCall(id) { state.calls = state.calls.filter(c => c.id !== id); save(); renderCalls(); }
 
-    // Market & Listings
-    function renderMarket() {
-      document.getElementById("marketList").innerHTML = state.marketNotes.length ? state.marketNotes.map(m => `<div class="list-row"><div><strong>${m.district}</strong> · <span style="color:var(--gold);">${m.price} сая ₮/м²</span></div><button class="btn btn-sm btn-danger" onclick="delMarket(${m.id})">✕</button></div>`).join("") : `<div class="muted">Тэмдэглэл хоосон.</div>`;
-    }
-    function addMarketEntry() {
-      const d = document.getElementById("mkDistrict").value.trim(), p = document.getElementById("mkPrice").value.trim();
-      if (!d || !p) return;
-      state.marketNotes.unshift({ id: Date.now(), district: d, price: p });
-      document.getElementById("mkDistrict").value = ""; document.getElementById("mkPrice").value = "";
-      save(); renderMarket();
-    }
-    function delMarket(id) { state.marketNotes = state.marketNotes.filter(m => m.id !== id); save(); renderMarket(); }
-
     function previewPropFiles(e) {
-      const files = Array.from(e.target.files || []);
-      selectedPropFiles = [];
+      const files = Array.from(e.target.files || []); selectedPropFiles = [];
       document.getElementById("propFilesLabel").textContent = files.length ? files.map(f=>f.name).join(", ") : "Зураг & бичиг баримт хавсаргах";
-      files.forEach(file => {
-        const r = new FileReader();
-        r.onload = () => selectedPropFiles.push({ name: file.name, isImg: file.type.startsWith("image/"), url: file.type.startsWith("image/") ? r.result : "" });
-        r.readAsDataURL(file);
-      });
+      files.forEach(file => { const r = new FileReader(); r.onload = () => selectedPropFiles.push({ name: file.name, isImg: file.type.startsWith("image/"), url: file.type.startsWith("image/") ? r.result : "" }); r.readAsDataURL(file); });
     }
     function switchListTab(s) { currentListTab = s; document.getElementById("subMine").classList.toggle("active", s==="mine"); document.getElementById("subBuyer").classList.toggle("active", s==="buyer"); renderListings(); }
     function renderListings() {
@@ -603,163 +460,105 @@
     function addListing() {
       const title = document.getElementById("propTitle").value.trim(); if (!title) return;
       state.listings.unshift({ id: Date.now(), side: document.getElementById("propSide").value, district: document.getElementById("propDistrict").value.trim(), title, price: Number(document.getElementById("propPrice").value)||0, doneWork: document.getElementById("propDoneWork").value.trim(), todoWork: document.getElementById("propTodoWork").value.trim(), files: [...selectedPropFiles] });
-      ["propTitle","propPrice","propDistrict","propDoneWork","propTodoWork"].forEach(id => document.getElementById(id).value = "");
-      selectedPropFiles = []; document.getElementById("propFilesLabel").textContent = "Зураг & бичиг баримт хавсаргах";
-      save(); renderListings();
+      ["propTitle","propPrice","propDistrict","propDoneWork","propTodoWork"].forEach(id => document.getElementById(id).value = ""); selectedPropFiles = [];
+      document.getElementById("propFilesLabel").textContent = "Зураг & бичиг баримт хавсаргах"; save(); renderListings();
     }
     function delListing(id) { state.listings = state.listings.filter(l => l.id !== id); save(); renderListings(); }
 
-    // Cleaning
     document.querySelectorAll("#cleanTabs .tab-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("#cleanTabs .tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
-      currentCleanFreq = b.dataset.freq; renderCleaning();
+      document.querySelectorAll("#cleanTabs .tab-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); currentCleanFreq = b.dataset.freq; renderCleaning();
     }));
     function renderCleaning() {
-      const arr = state.cleaning[currentCleanFreq] || [];
-      const done = arr.filter(x=>x.done).length, pct = arr.length ? Math.round(done/arr.length*100) : 0;
-      document.getElementById("cleanProgressText").textContent = `Биелэлт: ${pct}%`;
-      document.getElementById("cleanProgressBar").style.width = pct + "%";
+      const arr = state.cleaning[currentCleanFreq] || [], done = arr.filter(x=>x.done).length, pct = arr.length ? Math.round(done/arr.length*100) : 0;
+      document.getElementById("cleanProgressText").textContent = `Биелэлт: ${pct}%`; document.getElementById("cleanProgressBar").style.width = pct + "%";
       document.getElementById("cleanList").innerHTML = arr.map(c => `<div class="list-row ${c.done?"done":""}"><label class="check-wrap"><input type="checkbox" ${c.done?"checked":""} onchange="toggleClean(${c.id})"/><span>${c.text}</span></label><button class="btn btn-sm btn-danger" onclick="delClean(${c.id})">✕</button></div>`).join("");
     }
     function addCleaning() { const v = document.getElementById("cleanInput").value.trim(); if (!v) return; state.cleaning[currentCleanFreq].push({ id: Date.now(), text: v, done: false }); document.getElementById("cleanInput").value=""; save(); renderCleaning(); }
     function toggleClean(id) { const x = state.cleaning[currentCleanFreq].find(i=>i.id===id); if(x) x.done=!x.done; save(); renderCleaning(); }
     function delClean(id) { state.cleaning[currentCleanFreq] = state.cleaning[currentCleanFreq].filter(i=>i.id!==id); save(); renderCleaning(); }
 
-    // Food 3-4 servings
-    const meals34 = [
-      { name: "Үхрийн мах, төмс, луувантай шөл (3–4 порц)", keys: ["мах","үхэр","төмс","лууван"], portion: "Мах 700г, төмс 5–6ш, лууван 2ш, ус 2.5л" },
-      { name: "Тахианы гуяны шарсан/жигнэсэн мах (3–4 порц)", keys: ["тахиа","төмс","байцаа"], portion: "Тахианы гуя 4–6ш, төмс 4ш, байцаа 1/3" },
-      { name: "Өндөг, ногоотой хурдан хуурга (3–4 порц)", keys: ["өндөг","сонгино","будаа","байцаа"], portion: "Өндөг 5–6ш, будаа 2 аяга (агшаасан)" }
-    ];
-    function suggestMeals34() {
-      const q = document.getElementById("fridgeInput").value.toLowerCase();
-      const hits = meals34.filter(m => m.keys.some(k => q.includes(k)));
-      const list = hits.length ? hits : meals34;
-      document.getElementById("fridgeResult").innerHTML = list.map(m => `<div class="list-row"><div><strong style="color:var(--gold);">🍽 ${m.name}</strong><div class="muted">3–4 хүний орц: ${m.portion}</div></div></div>`).join("");
-    }
-    function renderShop() { document.getElementById("shopList").innerHTML = state.shop.map(s => `<div class="list-row ${s.done?"done":""}"><label class="check-wrap"><input type="checkbox" ${s.done?"checked":""} onchange="toggleShop(${s.id})"/><span>${s.text}</span></label><button class="btn btn-sm btn-danger" onclick="delShop(${s.id})">✕</button></div>`).join(""); }
-    function addShopItem() { const v = document.getElementById("shopItem").value.trim(); if (!v) return; state.shop.unshift({ id: Date.now(), text: v, done: false }); document.getElementById("shopItem").value=""; save(); renderShop(); }
-    function toggleShop(id) { const s = state.shop.find(x=>x.id===id); if(s) s.done=!s.done; save(); renderShop(); }
-    function delShop(id) { state.shop = state.shop.filter(x=>x.id!==id); save(); renderShop(); }
-
-    // Reels
     const reelsData = [
-      ["Даваа · 19:00","Алдагдлаас сэргийлэх","Байр үзэхэд заавал шалгах 3 зүйл (20 сек)."],
+      ["Даваа · 19:00","Алдагдлаас сэргийлэх","Байр үзэхэд заавал шалгах 3 зүйл."],
       ["Мягмар · 12:30","Харьцуулах","Ижил үнэтэй 2 байрны зөрүүг тоогоор харьцуул."],
       ["Лхагва · 19:30","Итгэл","Гэрээ, баримт шалгаж буй богино кадрууд."],
       ["Пүрэв · 18:30","Сониуч зан","Дүүргийн давуу талыг 1 асуултаар эхэл."],
       ["Баасан · 19:00","Төсөөлөл","Гэрэлтэй зочны өрөөнөөс эхэлсэн tour."],
       ["Бямба · 13:00","Гэр бүл","Хүүхэдтэй айлд тохирох орцны зөвлөгөө."],
-      ["Ням · 20:00","Хэлэлцүүлэг","“Танайх одоо аль дүүрэгт байна?” CTA."]
+      ["Ням · 20:00","Хэлэлцүүлэг","“Танайх одоо аль дүүрэгт байна?”"]
     ];
     function renderReels() { document.getElementById("reelsScheduleTable").innerHTML = reelsData.map(([d,r,h],i) => `<tr><td><strong>${d}</strong></td><td><span class="badge badge-sold">${r}</span></td><td>${h}</td><td><input type="checkbox" ${state.reelsDone[i]?"checked":""} onchange="toggleReel(${i})" style="width:18px;height:18px;accent-color:var(--gold);"/></td></tr>`).join(""); }
     function toggleReel(i) { state.reelsDone[i] = !state.reelsDone[i]; save(); }
 
-    // Finance, OCR lines, Chart, Loans
     function renderExpenseChart() {
-      const map = {};
-      state.finance.filter(f => f.type === "expense").forEach(f => map[f.cat||"Бусад"] = (map[f.cat||"Бусад"]||0) + f.amount);
-      const entries = Object.entries(map).sort((a,b) => b[1]-a[1]);
-      const max = entries[0] ? entries[0][1] : 1;
-      document.getElementById("expenseChart").innerHTML = entries.length ? entries.map(([k,v]) => `
-        <div class="chart-bar-row">
-          <div class="chart-bar-label"><span>${k}</span><strong style="color:var(--gold);">${fmt(v)}</strong></div>
-          <div class="progress-wrap" style="margin:0;"><div class="progress-bar" style="width:${Math.round(v/max*100)}%"></div></div>
-        </div>
-      `).join("") : `<div class="muted">Зарлагын дата алга.</div>`;
+      const map = {}; state.finance.filter(f => f.type === "expense").forEach(f => map[f.cat||"Бусад"] = (map[f.cat||"Бусад"]||0) + f.amount);
+      const entries = Object.entries(map).sort((a,b) => b[1]-a[1]), max = entries[0] ? entries[0][1] : 1;
+      document.getElementById("expenseChart").innerHTML = entries.length ? entries.map(([k,v]) => `<div class="chart-bar-row"><div class="chart-bar-label"><span>${k}</span><strong style="color:var(--gold);">${fmt(v)}</strong></div><div class="progress-wrap" style="margin:0;"><div class="progress-bar" style="width:${Math.round(v/max*100)}%"></div></div></div>`).join("") : `<div class="muted">Зарлагын дата алга.</div>`;
     }
     async function runReceiptOCR(e) {
       const file = e.target.files[0]; if (!file) return;
       const img = document.getElementById("ocrImgPreview"); img.src = URL.createObjectURL(file); img.style.display = "block";
       document.getElementById("ocrStatus").textContent = "OCR уншиж байна...";
-      try {
-        const res = await Tesseract.recognize(file, "eng");
-        document.getElementById("receiptText").value = res.data.text || "";
-        extractReceiptLines();
-        document.getElementById("ocrStatus").textContent = "Уншсан мөрүүдийг доор задлав.";
-      } catch {
-        document.getElementById("ocrStatus").textContent = "OCR уншиж чадсангүй — доор гараар мөр нэмээрэй.";
-      }
+      try { const res = await Tesseract.recognize(file, "eng"); document.getElementById("receiptText").value = res.data.text || ""; extractReceiptLines(); document.getElementById("ocrStatus").textContent = "Уншсан мөрүүдийг задлав."; }
+      catch { document.getElementById("ocrStatus").textContent = "OCR уншсангүй — гараар мөр нэмнэ үү."; }
     }
     function extractReceiptLines() {
       const lines = (document.getElementById("receiptText").value || "").split("\n").map(l => l.trim()).filter(Boolean);
-      parsedLines = lines.map((l, i) => {
-        const m = l.replace(/,/g,"").match(/(\d{3,}(?:\.\d{1,2})?)\s*$/);
-        const amt = m ? Math.round(Number(m[1])) : 0;
-        const name = m ? l.slice(0, m.index).trim() || `Мөр ${i+1}` : l;
-        return { id: Date.now()+i, name, amount: amt, cat: "Хүнс" };
-      }).filter(x => x.amount > 0);
+      parsedLines = lines.map((l,i) => { const m = l.replace(/,/g,"").match(/(\d{3,}(?:\.\d{1,2})?)\s*$/); return { id: Date.now()+i, name: m ? l.slice(0,m.index).trim()||`Мөр ${i+1}` : l, amount: m ? Math.round(Number(m[1])) : 0, cat: "Хүнс" }; }).filter(x => x.amount > 0);
       renderParsedLines();
     }
-    function addParsedRowManual() { parsedLines.push({ id: Date.now(), name: "Шинэ бараа", amount: 0, cat: "Хүнс" }); renderParsedLines(); }
+    function addParsedRowManual() { parsedLines.push({ id: Date.now(), name: "Бараа", amount: 0, cat: "Хүнс" }); renderParsedLines(); }
     function renderParsedLines() {
-      document.getElementById("parsedLinesTable").innerHTML = parsedLines.map((p,i) => `
-        <tr>
-          <td><input value="${p.name}" onchange="parsedLines[${i}].name=this.value" /></td>
-          <td><input type="number" value="${p.amount}" onchange="parsedLines[${i}].amount=Number(this.value)||0" /></td>
-          <td><input value="${p.cat}" onchange="parsedLines[${i}].cat=this.value" /></td>
-          <td><button class="btn btn-sm btn-danger" onclick="parsedLines.splice(${i},1);renderParsedLines()">✕</button></td>
-        </tr>
-      `).join("");
+      document.getElementById("parsedLinesTable").innerHTML = parsedLines.map((p,i) => `<tr><td><input value="${p.name}" onchange="parsedLines[${i}].name=this.value"/></td><td><input type="number" value="${p.amount}" onchange="parsedLines[${i}].amount=Number(this.value)||0"/></td><td><input value="${p.cat}" onchange="parsedLines[${i}].cat=this.value"/></td><td><button class="btn btn-sm btn-danger" onclick="parsedLines.splice(${i},1);renderParsedLines()">✕</button></td></tr>`).join("");
     }
-    function commitParsedLines() {
-      parsedLines.filter(p => p.amount > 0).forEach(p => state.finance.unshift({ id: Date.now()+Math.random(), type: "expense", cat: p.cat||"Хүнс", title: p.name, amount: p.amount, date: todayStr }));
-      parsedLines = []; renderParsedLines(); save(); renderFinance();
-    }
+    function commitParsedLines() { parsedLines.filter(p => p.amount > 0).forEach(p => state.finance.unshift({ id: Date.now()+Math.random(), type: "expense", cat: p.cat||"Хүнс", title: p.name, amount: p.amount, date: todayStr })); parsedLines = []; renderParsedLines(); save(); renderFinance(); }
 
-    function setLoanSort(s) {
-      loanSort = s;
-      ["sortDesc","sortAsc","sortDate"].forEach(id => document.getElementById(id).classList.remove("active"));
-      document.getElementById(s==="desc"?"sortDesc":s==="asc"?"sortAsc":"sortDate").classList.add("active");
-      renderLoans();
-    }
+    function setLoanSort(s) { loanSort = s; ["sortDesc","sortAsc","sortDate"].forEach(id => document.getElementById(id).classList.remove("active")); document.getElementById(s==="desc"?"sortDesc":s==="asc"?"sortAsc":"sortDate").classList.add("active"); renderLoans(); }
     function renderLoans() {
       const list = [...state.loans];
-      if (loanSort === "desc") list.sort((a,b) => b.amount - a.amount);
-      else if (loanSort === "asc") list.sort((a,b) => a.amount - b.amount);
-      else list.sort((a,b) => (a.date||"").localeCompare(b.date||""));
+      if (loanSort === "desc") list.sort((a,b) => b.amount - a.amount); else if (loanSort === "asc") list.sort((a,b) => a.amount - b.amount); else list.sort((a,b) => (a.date||"").localeCompare(b.date||""));
       document.getElementById("loanTable").innerHTML = list.map(l => `<tr><td><strong>${l.bank}</strong></td><td style="color:var(--gold);font-weight:700;">${fmt(l.amount)}</td><td>${l.date||"-"}</td><td><button class="btn btn-sm btn-danger" onclick="delLoan(${l.id})">✕</button></td></tr>`).join("");
     }
-    function addLoan() {
-      const bank = document.getElementById("loanBank").value.trim(), amount = Number(document.getElementById("loanAmount").value);
-      if (!bank || !amount) return;
-      state.loans.push({ id: Date.now(), bank, amount, date: document.getElementById("loanDate").value || todayStr });
-      document.getElementById("loanBank").value = ""; document.getElementById("loanAmount").value = "";
-      save(); renderLoans();
-    }
+    function addLoan() { const bank = document.getElementById("loanBank").value.trim(), amount = Number(document.getElementById("loanAmount").value); if (!bank || !amount) return; state.loans.push({ id: Date.now(), bank, amount, date: document.getElementById("loanDate").value || todayStr }); document.getElementById("loanBank").value=""; document.getElementById("loanAmount").value=""; save(); renderLoans(); }
     function delLoan(id) { state.loans = state.loans.filter(l=>l.id!==id); save(); renderLoans(); }
 
     function renderFinance() {
       document.getElementById("financeTable").innerHTML = state.finance.map(f => `<tr><td>${f.date}</td><td><span class="badge ${f.type==="income"?"badge-active":"badge-removed"}">${f.type==="income"?"Орлого":"Зарлага"}</span></td><td>${f.cat||"-"}</td><td>${f.title}</td><td style="font-weight:700;">${fmt(f.amount)}</td><td><button class="btn btn-sm btn-danger" onclick="delFin(${f.id})">✕</button></td></tr>`).join("");
       renderExpenseChart();
     }
-    function addFinanceManual() {
-      const amt = Number(document.getElementById("finAmount").value); if (!amt) return;
-      state.finance.unshift({ id: Date.now(), type: document.getElementById("finType").value, cat: document.getElementById("finCat").value.trim()||"Бусад", title: document.getElementById("finTitle").value.trim()||"Гүйлгээ", amount: amt, date: todayStr });
-      document.getElementById("finAmount").value = ""; document.getElementById("finTitle").value = "";
-      save(); renderFinance();
-    }
+    function addFinanceManual() { const amt = Number(document.getElementById("finAmount").value); if (!amt) return; state.finance.unshift({ id: Date.now(), type: document.getElementById("finType").value, cat: document.getElementById("finCat").value.trim()||"Бусад", title: document.getElementById("finTitle").value.trim()||"Гүйлгээ", amount: amt, date: todayStr }); document.getElementById("finAmount").value=""; document.getElementById("finTitle").value=""; save(); renderFinance(); }
     function delFin(id) { state.finance = state.finance.filter(f=>f.id!==id); save(); renderFinance(); }
 
-    // Mortgage calculator
-    function applyBankPreset() { const v = document.getElementById("bankPreset").value; if (v !== "custom") document.getElementById("calcRate").value = v; calcMortgage(); }
+    const MONGO_CONFIGS = {
+      p2929:  { label: "1800-2929", monthly: 1.55, down: 20, terms: [120,180,240,300,360], note: "mongo.mn/z/1221 жишиг: 1.40%–1.55%/сар, урьдчилгаа 20%, 360 сар хүртэл." },
+      p1646:  { label: "1800-1646", monthly: 1.60, down: 20, terms: [120,180,240],         note: "mongo.mn/z/1221 жишиг: 1.40%–1.80%/сар, урьдчилгаа 20%, 20 жил хүртэл." },
+      p1977:  { label: "1800-1977", monthly: 1.70, down: 20, terms: [120,180,240],         note: "mongo.mn/z/1221 жишиг: 1.55%–1.70%/сар, урьдчилгаа 20–30%+." },
+      p1917:  { label: "1800-1917", monthly: 1.80, down: 20, terms: [120,180,240,300],     note: "mongo.mn/z/1221 жишиг: 1.70%–1.80%/сар, урьдчилгаа 20%, 25 жил хүртэл." },
+      custom: { label: "Гараар",    monthly: 1.50, down: 20, terms: [60,120,180,240,300,360], note: "Сарын хүү болон хугацааг өөрөө тааруулаарай." }
+    };
+    function applyBankConfig() {
+      const key = document.getElementById("bankSelect").value, cfg = MONGO_CONFIGS[key] || MONGO_CONFIGS.custom;
+      const termSel = document.getElementById("calcTermMonths"), prev = Number(termSel.value);
+      termSel.innerHTML = cfg.terms.map(m => `<option value="${m}" ${m===prev?"selected":""}>${m/12} жил (${m} сар)</option>`).join("");
+      if (key !== "custom") {
+        document.getElementById("calcMonthlyRate").value = cfg.monthly;
+        document.getElementById("calcDownPct").value = cfg.down;
+      }
+      document.getElementById("calcAnnualRate").value = (Number(document.getElementById("calcMonthlyRate").value||0)*12).toFixed(2);
+      document.getElementById("bankMetaNote").textContent = `${cfg.label} · ${cfg.note}`;
+      calcMortgage();
+    }
+    document.getElementById("calcMonthlyRate").addEventListener("input", () => {
+      document.getElementById("bankSelect").value = "custom";
+      document.getElementById("calcAnnualRate").value = (Number(document.getElementById("calcMonthlyRate").value||0)*12).toFixed(2);
+      calcMortgage();
+    });
     function calcMortgage() {
-      const price = Number(document.getElementById("calcPrice").value)||0;
-      const downPct = Number(document.getElementById("calcDownPct").value)||0;
-      const years = Number(document.getElementById("calcYears").value)||1;
-      const rate = Number(document.getElementById("calcRate").value)||0;
-      const principal = price * (1 - downPct/100);
-      const r = rate / 100 / 12, n = years * 12;
-      const monthly = r > 0 ? principal * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1) : principal/n;
-      const total = monthly * n, interest = total - principal;
-      document.getElementById("calcResult").innerHTML = `
-        <div class="card"><div class="muted">Сарын төлөлт</div><div class="stat-num" style="color:var(--gold);">${fmt(Math.round(monthly))}</div></div>
-        <div class="card"><div class="muted">Нийт хүү</div><div class="stat-num" style="color:var(--red);">${fmt(Math.round(interest))}</div></div>
-        <div class="card"><div class="muted">Зээлийн үндсэн дүн</div><div class="stat-num" style="color:var(--green);">${fmt(Math.round(principal))}</div></div>
-      `;
+      const price = Number(document.getElementById("calcPrice").value)||0, downPct = Number(document.getElementById("calcDownPct").value)||0, n = Number(document.getElementById("calcTermMonths").value)||1, mRate = Number(document.getElementById("calcMonthlyRate").value)||0;
+      const r = mRate/100, principal = price*(1-downPct/100), monthly = r>0 ? principal*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1) : principal/n, total = monthly*n, interest = total-principal;
+      document.getElementById("calcResult").innerHTML = `<div class="card"><div class="muted">Сарын төлөлт (${n} сар)</div><div class="stat-num" style="color:var(--gold);">${fmt(Math.round(monthly))}</div></div><div class="card"><div class="muted">Нийт хүү</div><div class="stat-num" style="color:var(--red);">${fmt(Math.round(interest))}</div></div><div class="card"><div class="muted">Үндсэн зээл</div><div class="stat-num" style="color:var(--green);">${fmt(Math.round(principal))}</div></div>`;
     }
 
-    renderWeather(); renderCalendar(); renderCalls(); renderMarket(); renderListings(); renderCleaning(); suggestMeals34(); renderShop(); renderReels(); renderLoans(); renderFinance(); calcMortgage();
+    fetchWeather(); renderCalendar(); renderCalls(); renderListings(); renderCleaning(); renderReels(); renderLoans(); renderFinance(); applyBankConfig();
   </script>
 </body>
 </html>
