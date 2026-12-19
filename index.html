@@ -186,9 +186,11 @@ function daysOnMarket(row) {
 
 async function loadAll() {
   if (!sb) return;
- const { data: lData, error: lErr } = await sb.from('listings').select('*').limit(500);
-if (lErr) { alert('listings error: ' + lErr.message); return; }
-listings = lData || [];
+ const u = sbUrl.value.trim().replace(/\/+$/, '');
+const k = sbKey.value.trim();
+const res = await fetch(u + '/rest/v1/listings?select=*&limit=500', { headers: { apikey: k, Authorization: 'Bearer ' + k } });
+const lData = await res.json();
+listings = Array.isArray(lData) ? lData : [];
   kTotal.textContent = listings.length;
   kActive.textContent = listings.filter(x => x.status === 'active').length;
   kStale.textContent = listings.filter(x => x.status === 'stale').length;
